@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拾光瓶中信 SeaLog｜諮商與社會心理學自主學習原型</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        sand: { 50: '#FCF9F2', 100: '#F6EFE2', 200: '#EBE0CC' },
+                        driftwood: { 500: '#8C6D53', 600: '#725740', 700: '#58412F' },
+                        ocean: { 100: '#DFF1F6', 200: '#BCE0EC', 400: '#64A9C2', 500: '#428AA6', 600: '#2E6B84', 700: '#1F4D61' },
+                        parchment: '#FBF5E6',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #FCF9F2;
+            color: #3D352E;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .sky-gradient { transition: background 0.8s ease; }
+        .theme-dawn .sky-gradient { background: linear-gradient(180deg, #FFD8C2 0%, #FCE7D9 48%, #FFF3E2 100%); }
+        .theme-dawn .ocean-surface { background: linear-gradient(180deg, #8BB8C9 0%, #5B92A8 55%, #3B6C82 100%); }
+        .theme-day .sky-gradient { background: linear-gradient(180deg, #B8E2F4 0%, #DFF1F6 55%, #F7EFE2 100%); }
+        .theme-day .ocean-surface { background: linear-gradient(180deg, #69ACC5 0%, #458DA9 55%, #29637A 100%); }
+        .theme-sunset .sky-gradient { background: linear-gradient(180deg, #F6A68E 0%, #FBC99D 48%, #FFE7B8 100%); }
+        .theme-sunset .ocean-surface { background: linear-gradient(180deg, #7C8CA8 0%, #4E6282 55%, #2F405C 100%); }
+        .theme-night .sky-gradient { background: linear-gradient(180deg, #101D33 0%, #1C2E4A 58%, #2B4263 100%); }
+        .theme-night .ocean-surface { background: linear-gradient(180deg, #1A3A52 0%, #122B3F 55%, #0A1B29 100%); }
+        .theme-night .sky-title { color: #F4EFE6; }
+        .theme-night .sky-badge {
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #E2ECF5;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .star-dot {
+            position: absolute;
+            border-radius: 9999px;
+            background: #FFF9DB;
+            animation: twinkle 3.2s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(125, 249, 255, 0.65)); }
+            50% { filter: drop-shadow(0 0 14px rgba(125, 249, 255, 0.95)); }
+        }
+        .bottle-glow svg { animation: glowPulse 2.8s ease-in-out infinite; }
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .wave-track { display: flex; width: 200%; animation: waveMove 18s linear infinite; }
+        .wave-track-fast { display: flex; width: 200%; animation: waveMove 13s linear infinite; }
+        @keyframes cloudDrift {
+            0% { transform: translateX(-8%); }
+            50% { transform: translateX(8%); }
+            100% { transform: translateX(-8%); }
+        }
+        .cloud-drift-1 { animation: cloudDrift 28s ease-in-out infinite; }
+        .cloud-drift-2 { animation: cloudDrift 34s ease-in-out infinite reverse; }
+        @keyframes bottleFloat {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-9px) rotate(5deg); }
+        }
+        .bottle-bob { animation: bottleFloat 4.2s ease-in-out infinite; transition: filter 0.25s ease; }
+        .bottle-bob:hover { filter: drop-shadow(0 8px 14px rgba(31, 77, 97, 0.35)); z-index: 30; }
+        .bottle-bob:hover .bottle-inner { transform: scale(1.09); }
+        .bottle-inner { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .parchment-paper {
+            background-color: #FBF5E6;
+            background-image:
+                radial-gradient(rgba(140, 109, 83, 0.06) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(235, 224, 204, 0.28) 100%);
+            background-size: 20px 20px, 100% 100%;
+            box-shadow: 0 18px 40px rgba(88, 65, 47, 0.16), inset 0 0 0 1px rgba(140, 109, 83, 0.15);
+        }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D7CBB6; border-radius: 9999px; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Toast 提示容器 -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 錯誤備援橫幅（僅在發生例外時顯示） -->
+    <div id="runtime-error-banner" class="hidden fixed bottom-20 lg:bottom-4 left-4 right-4 z-[130] max-w-xl mx-auto bg-rose-600 text-white text-xs rounded-2xl px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+        <span id="runtime-error-text">偵測到執行錯誤，已啟動安全保護。</span>
+        <button type="button" onclick="resetDemoData()" class="px-3 py-1 rounded-full bg-white text-rose-700 font-bold shrink-0">重設範例</button>
+    </div>
+
+    <!-- 自訂確認視窗 Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[110] bg-driftwood-700/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="parchment-paper rounded-3xl max-w-sm w-full p-6 fade-in">
+            <h3 id="confirm-title" class="font-serif text-lg font-bold text-driftwood-700 mb-2">確認操作</h3>
+            <p id="confirm-message" class="text-sm text-driftwood-600 mb-6 leading-relaxed"></p>
+            <div class="flex justify-end gap-2.5">
+                <button type="button" id="confirm-cancel-btn" class="px-5 py-2 rounded-full text-sm font-medium bg-sand-200/80 text-driftwood-700 hover:bg-sand-200 transition">取消</button>
+                <button type="button" id="confirm-ok-btn" class="px-5 py-2 rounded-full text-sm font-medium bg-rose-500 text-white hover:bg-rose-600 transition">確定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur-md border-b border-sand-200">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+            <button type="button" onclick="navigateTo('sea')" class="flex items-center gap-2 group focus:outline-none shrink-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-ocean-400 to-ocean-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 2h4v3l3 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l3-4V2z"/>
+                        <path d="M9 14c1.5-1 4.5 1 6 0"/>
+                    </svg>
+                </div>
+                <div class="text-left">
+                    <h1 class="font-serif text-base sm:text-lg font-bold tracking-wide text-ocean-700 leading-tight">拾光瓶中信</h1>
+                    <p class="text-[9px] sm:text-[10px] tracking-[0.16em] text-driftwood-500 uppercase">SeaLog · 自主學習</p>
+                </div>
+            </button>
+
+            <nav class="hidden lg:flex items-center gap-1 bg-sand-100 p-1 rounded-full border border-sand-200/70">
+                <button type="button" data-route="sea" onclick="navigateTo('sea')" class="nav-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">🌊 漂流海域</button>
+                <button type="button" data-route="toss" onclick="navigateTo('toss')" class="nav-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">🪶 丟出瓶子</button>
+                <button type="button" data-route="mail" onclick="navigateTo('mail')" class="nav-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">✉️ 筆友信箱</button>
+                <button type="button" data-route="coast" onclick="navigateTo('coast')" class="nav-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition">🏝️ 我的海岸</button>
+                <button type="button" onclick="openMenuDrawer()" class="nav-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition text-driftwood-600 hover:text-ocean-700">☰ 選單</button>
+            </nav>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openHelpModal(false)" class="px-2.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-medium transition flex items-center gap-1">
+                    <span>🫶</span><span class="hidden sm:inline">求助資源</span>
+                </button>
+                <button type="button" id="btn-theme-cycle" onclick="cycleOceanTheme()" class="px-2.5 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-sand-200 text-driftwood-700 text-xs font-medium transition flex items-center gap-1">
+                    <span id="theme-icon">✨</span><span id="theme-label" class="hidden sm:inline">自動</span>
+                </button>
+                <button type="button" id="btn-audio-wave" onclick="toggleAmbientSound('wave')" class="px-2.5 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-sand-200 text-driftwood-700 text-xs font-medium transition flex items-center gap-1">
+                    <span>🌊</span><span class="hidden xl:inline">海浪</span>
+                </button>
+                <button type="button" id="btn-audio-rain" onclick="toggleAmbientSound('rain')" class="px-2.5 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-sand-200 text-driftwood-700 text-xs font-medium transition flex items-center gap-1">
+                    <span>🌧️</span><span class="hidden xl:inline">細雨</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 pb-24 lg:pb-10">
+
+        <!-- #sea 漂流海域 -->
+        <section id="route-sea" class="route-section fade-in space-y-5">
+            <div class="bg-white/85 backdrop-blur-sm rounded-3xl p-4 border border-sand-200 shadow-sm space-y-3">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" id="tag-filter-bar"></div>
+                    <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                        <div class="flex items-center gap-1.5 bg-sand-50 border border-sand-200 rounded-full px-3 py-1.5">
+                            <span class="text-xs">📍</span>
+                            <select id="city-filter-select" onchange="renderOcean()" class="bg-transparent text-sm text-driftwood-700 focus:outline-none"></select>
+                        </div>
+                        <button type="button" onclick="pickRandomBottle()" class="px-4 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-medium shadow-sm transition">
+                            ✨ 隨機撈起一個
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ocean-stage" class="theme-day relative rounded-[2rem] overflow-hidden shadow-lg border border-ocean-200/80 min-h-[450px] sm:min-h-[500px] flex flex-col justify-between select-none">
+                <div class="sky-gradient relative h-44 sm:h-48 px-6 pt-6 pointer-events-none overflow-hidden">
+                    <div id="sky-stars" class="hidden absolute inset-0"></div>
+                    <div id="sky-celestial" class="absolute top-6 right-10 sm:right-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-amber-100 via-amber-200 to-orange-200 opacity-90 shadow-[0_0_50px_rgba(251,191,36,0.45)] transition-all duration-700"></div>
+                    <svg class="cloud-drift-1 absolute top-7 left-8 w-28 sm:w-36 text-white/75" viewBox="0 0 120 45" fill="currentColor">
+                        <path d="M25,40 L95,40 C108,40 115,32 115,24 C115,15 107,9 97,9 C94,3 86,0 77,0 C66,0 57,7 54,16 C51,14 47,13 43,13 C33,13 25,20 24,29 C14,29 8,33 8,36 C8,39 16,40 25,40 Z"/>
+                    </svg>
+                    <svg class="cloud-drift-2 absolute top-14 left-1/2 w-24 sm:w-32 text-white/60" viewBox="0 0 120 45" fill="currentColor">
+                        <path d="M25,40 L95,40 C108,40 115,32 115,24 C115,15 107,9 97,9 C94,3 86,0 77,0 C66,0 57,7 54,16 C51,14 47,13 43,13 C33,13 25,20 24,29 C14,29 8,33 8,36 C8,39 16,40 25,40 Z"/>
+                    </svg>
+                    <div class="relative z-10 max-w-md">
+                        <span class="sky-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 backdrop-blur-sm text-ocean-700 text-xs font-medium mb-2 transition-colors">
+                            🧭 低演算法・無公開排行榜・匿名自我揭露實驗
+                        </span>
+                        <h2 class="sky-title font-serif text-xl sm:text-2xl font-bold text-ocean-700 drop-shadow-sm transition-colors duration-500">
+                            此刻海面上漂浮著 <span id="ocean-bottle-count" class="text-amber-500">0</span> 封信
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="ocean-surface relative flex-1 pt-8 pb-12 px-4 overflow-hidden transition-all duration-700">
+                    <div class="absolute -top-5 left-0 right-0 pointer-events-none opacity-80">
+                        <div class="wave-track">
+                            <svg class="w-1/2 h-10 text-white/30" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                                <path d="M0,45 C150,95 350,5 600,55 C850,105 1050,15 1200,45 L1200,120 L0,120 Z"/>
+                            </svg>
+                            <svg class="w-1/2 h-10 text-white/30" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                                <path d="M0,45 C150,95 350,5 600,55 C850,105 1050,15 1200,45 L1200,120 L0,120 Z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div id="ocean-bottles-layer" class="relative z-20 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-y-8 gap-x-4 place-items-center max-w-4xl mx-auto py-4"></div>
+
+                    <div class="absolute bottom-0 left-0 right-0 pointer-events-none opacity-30">
+                        <div class="wave-track-fast">
+                            <svg class="w-1/2 h-10 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                                <path d="M0,70 C250,20 450,115 600,65 C750,15 950,115 1200,70 L1200,120 L0,120 Z"/>
+                            </svg>
+                            <svg class="w-1/2 h-10 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                                <path d="M0,70 C250,20 450,115 600,65 C750,15 950,115 1200,70 L1200,120 L0,120 Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs text-driftwood-600 pt-1">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-300 border border-sky-500"></span> 晴空藍・日常</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-300 border border-amber-500"></span> 琥珀金・傾訴</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-300 border border-emerald-500"></span> 薄荷綠・療癒</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-300 border border-rose-400"></span> 珊瑚粉・微甜</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-300 border border-cyan-500"></span> 夜光瓶・限定</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-orange-100 border border-orange-300"></span> 貝殼瓶・限定</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#D7B892] border border-[#8C6D53]"></span> 復古牛皮紙・限定</span>
+            </div>
+        </section>
+
+        <!-- #toss 丟出瓶子 -->
+        <section id="route-toss" class="route-section hidden fade-in max-w-2xl mx-auto">
+            <div class="parchment-paper rounded-[2rem] p-6 sm:p-8">
+                <div class="text-center mb-5">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-ocean-100 text-ocean-600 flex items-center justify-center mb-3 text-2xl">🪶</div>
+                    <h2 class="font-serif text-2xl font-bold text-driftwood-700">寫一封瓶中信</h2>
+                    <p class="text-sm text-driftwood-500 mt-1">裝進今天的空氣、心情與想法，讓海流帶它去見懂你的筆友</p>
+                </div>
+
+                <div class="mb-5 px-4 py-3 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
+                    <span class="text-base shrink-0">🛡️</span>
+                    <div>
+                        <strong>知情同意與安全提醒：</strong>本平台為學生自主學習原型，非專業心理諮商或醫療管道。所有內容僅存於你的瀏覽器本機。若你正在承受極大痛苦，請隨時點選
+                        <button type="button" onclick="openHelpModal(false)" class="underline font-bold text-rose-700">求助資源</button>
+                        或撥打 1925 安心專線。
+                    </div>
+                </div>
+
+                <div class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-ocean-100/80 via-sand-50 to-amber-50/80 border border-ocean-200/70">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-[11px] font-bold tracking-wider text-ocean-700">✨ 每日海洋提問</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="nextDailyPrompt()" class="px-2.5 py-1 rounded-full bg-white hover:bg-sand-100 border border-sand-200 text-[11px] font-medium text-driftwood-700 transition">換一題</button>
+                            <button type="button" onclick="useDailyPrompt()" class="px-2.5 py-1 rounded-full bg-ocean-500 hover:bg-ocean-600 text-white text-[11px] font-medium transition">填入開頭</button>
+                        </div>
+                    </div>
+                    <p id="daily-prompt-text" class="font-serif text-sm sm:text-base font-semibold text-driftwood-700 leading-relaxed"></p>
+                </div>
+
+                <form id="write-bottle-form" onsubmit="throwBottle(event)" class="space-y-5">
+                    <div class="bg-white/80 rounded-2xl p-4 border border-sand-200 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-ocean-700">📊 寫信前狀態自評（選填，前後測）</span>
+                            <span class="text-[10px] text-driftwood-500">1 分＝最低 ｜ 5 分＝最高</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1 text-driftwood-600">
+                                    <span>此刻情緒壓力感</span>
+                                    <span id="pre-stress-val" class="font-bold text-ocean-700">3</span>
+                                </div>
+                                <input type="range" id="pre-stress" min="1" max="5" value="3" oninput="document.getElementById('pre-stress-val').textContent=this.value" class="w-full accent-ocean-500">
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1 text-driftwood-600">
+                                    <span>表達心情的順暢度</span>
+                                    <span id="pre-clarity-val" class="font-bold text-ocean-700">3</span>
+                                </div>
+                                <input type="range" id="pre-clarity" min="1" max="5" value="3" oninput="document.getElementById('pre-clarity-val').textContent=this.value" class="w-full accent-ocean-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-driftwood-600 mb-1.5">信件標題</label>
+                        <input type="text" id="bottle-title" required maxlength="40" placeholder="例如：下班買了一杯微糖微冰的珍珠鮮奶"
+                            class="w-full bg-white/85 border border-sand-200 rounded-2xl px-4 py-2.5 text-sm font-serif text-driftwood-700 focus:outline-none focus:ring-2 focus:ring-ocean-400/50">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-driftwood-600 mb-2">挑選一個玻璃瓶（含 3 款限定造型）</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="bottle-color-selector">
+                            <button type="button" onclick="selectBottleColor('blue')" data-color="blue" class="bottle-color-opt p-2.5 rounded-2xl border-2 border-ocean-500 bg-sky-50 flex flex-col items-center gap-1 transition">
+                                <span class="w-5 h-5 rounded-full bg-sky-300 border border-sky-500"></span>
+                                <span class="text-xs font-medium text-ocean-700">晴空藍</span>
+                            </button>
+                            <button type="button" onclick="selectBottleColor('amber')" data-color="amber" class="bottle-color-opt p-2.5 rounded-2xl border-2 border-sand-200 bg-white/75 flex flex-col items-center gap-1 transition">
+                                <span class="w-5 h-5 rounded-full bg-amber-300 border border-amber-500"></span>
+                                <span class="text-xs font-medium text-driftwood-700">琥珀金</span>
+                            </button>
+                            <button type="button" onclick="selectBottleColor('mint')" data-color="mint" class="bottle-color-opt p-2.5 rounded-2xl border-2 border-sand-200 bg-white/75 flex flex-col items-center gap-1 transition">
+                                <span class="w-5 h-5 rounded-full bg-emerald-300 border border-emerald-500"></span>
+                                <span class="text-xs font-medium text-driftwood-700">薄荷綠</span>
+                            </button>
+                            <button type="button" onclick="selectBottleColor('coral')" data-color="coral" class="bottle-color-opt p-2.5 rounded-2xl border-2 border-sand-200 bg-white/75 flex flex-col items-center gap-1 transition">
+                                <span class="w-5 h-5 rounded-full bg-rose-300 border border-rose-400"></span>
+                                <span class="text-xs font-medium text-driftwood-700">珊瑚粉</span>
+                            </button>
+                            <button type="button" onclick="selectBottleColor('glow')" data-color="glow" class="bottle-color-opt p-2.5 rounded-2xl border-2 border-sand-200 bg-white/75 flex flex-col items-center gap-1 transition">
+                                <span class="w-5 h-5 rounded-full bg-cyan-300 border border-cyan-500"></span>
+                                <span class="text-xs font-medium text-driftwood-700">✨ 夜光瓶</span>
+                            </button>
+                            <button type="button" onclick="selectBottleColor('shell')" data-color="shell" class="bottle-color-opt p-2.5 rounded-2xl border-2 border-sand-200 bg-white/75 flex flex-col items-center gap-1 transition">
+                                <span class="w-5 h-5 rounded-full bg-orange-100 border border-orange-300"></span>
+                                <span class="text-xs font-medium text-driftwood-700">🐚 貝殼瓶</span>
+                            </button>
+                            <button type="button" onclick="selectBottleColor('kraft')" data-color="kraft" class="bottle-color-opt col-span-2 p-2.5 rounded-2xl border-2 border-sand-200 bg-white/75 flex flex-col items-center gap-1 transition">
+                                <span class="w-5 h-5 rounded-full bg-[#D7B892] border border-[#8C6D53]"></span>
+                                <span class="text-xs font-medium text-driftwood-700">📜 復古牛皮紙瓶</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-driftwood-600 mb-1.5">心情標籤</label>
+                            <select id="bottle-tag" class="w-full bg-white/85 border border-sand-200 rounded-2xl px-3 py-2.5 text-sm text-driftwood-700 focus:outline-none"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-driftwood-600 mb-1.5">今日天氣</label>
+                            <select id="bottle-weather" class="w-full bg-white/85 border border-sand-200 rounded-2xl px-3 py-2.5 text-sm text-driftwood-700 focus:outline-none">
+                                <option value="晴天 ☀️">晴天 ☀️</option>
+                                <option value="微風 🌬️">微風 🌬️</option>
+                                <option value="多雲 ⛅">多雲 ⛅</option>
+                                <option value="傍晚 🌇">傍晚 🌇</option>
+                                <option value="下雨 🌧️">下雨 🌧️</option>
+                                <option value="星空 🌙">星空 🌙</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-driftwood-600 mb-1.5">隱私／時空瓶</label>
+                            <select id="bottle-privacy" class="w-full bg-white/85 border border-sand-200 rounded-2xl px-3 py-2.5 text-sm text-driftwood-700 focus:outline-none">
+                                <option value="public">🌊 公開漂流</option>
+                                <option value="private">🔒 僅限自己</option>
+                                <option value="7">⏳ 時空瓶：7 天後</option>
+                                <option value="30">⏳ 時空瓶：30 天後</option>
+                                <option value="365">⏳ 時空瓶：1 年後</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-driftwood-600 mb-1.5">寫下你想說的話</label>
+                        <textarea id="bottle-content" required rows="5" placeholder="今天的風、剛剛吃到的好吃東西、或是藏在心裡的小煩惱，都可以安心寫在這裡..."
+                            class="w-full bg-white/85 border border-sand-200 rounded-2xl p-4 text-sm font-serif leading-relaxed text-driftwood-700 focus:outline-none focus:ring-2 focus:ring-ocean-400/50 resize-none"></textarea>
+                    </div>
+
+                    <details class="bg-white/75 rounded-2xl border border-ocean-200/80 overflow-hidden group">
+                        <summary class="px-4 py-3 cursor-pointer flex items-center justify-between text-xs font-bold text-ocean-700 hover:bg-ocean-100/40 transition select-none">
+                            <span>🧠 微型情緒／認知反思框（選填・對齊諮商取向）</span>
+                            <span class="text-[11px] font-normal text-driftwood-500">展開 / 收起</span>
+                        </summary>
+                        <div class="px-4 pb-4 pt-2 space-y-3 border-t border-ocean-100">
+                            <div>
+                                <label class="block text-[11px] font-medium text-driftwood-600 mb-1">自動想法／事件</label>
+                                <input type="text" id="reflect-thought" maxlength="100" placeholder="例如：考完試覺得自己很不夠好"
+                                    class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-xs text-driftwood-700 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-driftwood-600 mb-1">身體感受或需求</label>
+                                <input type="text" id="reflect-need" maxlength="80" placeholder="例如：胸口有點悶，只是想被看見"
+                                    class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-xs text-driftwood-700 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-driftwood-600 mb-1">期待的回信類型</label>
+                                <select id="reflect-expect" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-xs text-driftwood-700 focus:outline-none">
+                                    <option value="">不拘（隨筆友自由回應）</option>
+                                    <option value="只要陪伴與傾聽">🫶 只要陪伴與傾聽（不用給建議）</option>
+                                    <option value="給一點換位思考">💡 給一點換位思考</option>
+                                    <option value="分享類似經驗">🌱 分享類似經驗</option>
+                                </select>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="flex justify-end pt-2 border-t border-sand-200/80">
+                        <button type="submit" class="px-7 py-3 rounded-full bg-ocean-500 hover:bg-ocean-600 text-white text-sm font-medium shadow-md transition">
+                            封瓶丟入海裡
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- #mail 筆友信箱 -->
+        <section id="route-mail" class="route-section hidden fade-in">
+            <div class="bg-white rounded-[2rem] border border-sand-200 shadow-sm overflow-hidden flex flex-col md:flex-row h-[72vh] min-h-[500px]">
+                <div id="inbox-sidebar" class="w-full md:w-80 border-b md:border-b-0 md:border-r border-sand-200 flex flex-col bg-sand-50/70">
+                    <div class="p-4 border-b border-sand-200 bg-white">
+                        <h2 class="font-serif text-lg font-bold text-ocean-700">✉️ 筆友信箱</h2>
+                        <p class="text-xs text-driftwood-500 mt-0.5">所有回信配對成功的筆友都在這裡</p>
+                    </div>
+                    <div id="penpal-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5"></div>
+                </div>
+
+                <div id="inbox-main" class="hidden md:flex flex-1 flex-col bg-white">
+                    <div id="inbox-empty" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+                        <div class="w-16 h-16 rounded-full bg-ocean-100 text-ocean-500 flex items-center justify-center mb-4 text-3xl">💌</div>
+                        <p class="font-serif text-lg font-bold text-driftwood-700 mb-1">選擇一位筆友開始通信</p>
+                        <p class="text-sm text-driftwood-500 max-w-xs">去「漂流海域」撈起一個喜歡的瓶子，點擊「回信成為筆友」即可開啟對話。</p>
+                    </div>
+
+                    <div id="inbox-chat" class="hidden flex-1 flex flex-col h-full">
+                        <div class="px-4 py-3 border-b border-sand-200 flex items-center justify-between bg-sand-50/60 gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <button type="button" onclick="closeMobileChat()" class="md:hidden px-2 py-1 rounded-full bg-sand-200/70 text-driftwood-700 text-xs">← 返回</button>
+                                <div id="chat-partner-avatar" class="w-10 h-10 rounded-full bg-ocean-100 flex items-center justify-center text-lg shadow-sm shrink-0"></div>
+                                <div class="min-w-0">
+                                    <h3 id="chat-partner-name" class="font-medium text-driftwood-700 text-sm truncate"></h3>
+                                    <p id="chat-partner-city" class="text-xs text-driftwood-500 truncate"></p>
+                                </div>
+                            </div>
+                            <label class="flex items-center gap-1.5 cursor-pointer shrink-0 bg-white border border-sand-200 px-2.5 py-1.5 rounded-full text-[11px] font-medium text-driftwood-700 shadow-sm">
+                                <input type="checkbox" id="slow-post-toggle" onchange="toggleSlowPostMode()" class="accent-ocean-500 w-3.5 h-3.5">
+                                <span>🕊️ 慢遞模式</span>
+                            </label>
+                        </div>
+
+                        <div id="chat-stream" class="flex-1 overflow-y-auto p-4 space-y-3 bg-sand-50/40"></div>
+
+                        <div class="px-3 pt-2 pb-1 bg-white border-t border-sand-100 space-y-1.5">
+                            <p class="text-[10px] text-driftwood-500">💡 同理心小提醒：先接住對方的感受，再分享你的想法，不急著給建議。</p>
+                            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                                <span class="text-[10px] text-driftwood-500 shrink-0">暖心句：</span>
+                                <button type="button" onclick="insertSupportPhrase('聽起來你今天真的不容易，謝謝你願意寫下來。')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] text-amber-800 transition">聽起來真的不容易</button>
+                                <button type="button" onclick="insertSupportPhrase('我在這裡陪你，不用急著找到答案。')" class="shrink-0 px-2.5 py-1 rounded-full bg-ocean-100/70 hover:bg-ocean-100 border border-ocean-200 text-[11px] text-ocean-700 transition">陪你慢慢來</button>
+                                <button type="button" onclick="insertSupportPhrase('你的感受完全合理，給自己一點溫柔吧。')" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] text-rose-700 transition">感受完全合理</button>
+                            </div>
+                        </div>
+
+                        <form onsubmit="sendPenpalMessage(event)" class="p-3 bg-white flex items-center gap-2">
+                            <input type="text" id="chat-input" required placeholder="先接住對方的感受，再寫下你想回覆的話..."
+                                class="flex-1 bg-sand-100/80 border border-transparent focus:border-ocean-400 focus:bg-white rounded-full px-4 py-2.5 text-sm text-driftwood-700 focus:outline-none transition">
+                            <button type="submit" class="px-5 py-2.5 rounded-full bg-ocean-500 hover:bg-ocean-600 text-white text-sm font-medium shadow-sm transition shrink-0">送出</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- #coast 我的海岸 -->
+        <section id="route-coast" class="route-section hidden fade-in space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="parchment-paper rounded-3xl p-6 h-fit">
+                    <div class="text-center mb-5">
+                        <div id="profile-avatar-preview" class="w-20 h-20 rounded-full mx-auto bg-ocean-100 flex items-center justify-center text-4xl shadow-md mb-3">🐚</div>
+                        <h2 class="font-serif text-xl font-bold text-driftwood-700">我的筆友檔案</h2>
+                        <p class="text-xs text-driftwood-500 mt-1">設定你丟出瓶子時顯示的署名</p>
+                    </div>
+
+                    <form onsubmit="saveProfile(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-driftwood-600 mb-1">我的暱稱</label>
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="profile-nickname" required maxlength="20"
+                                    class="flex-1 min-w-0 bg-white border border-sand-200 rounded-2xl px-3.5 py-2 text-sm text-driftwood-700 focus:outline-none">
+                                <button type="button" onclick="generateRandomNickname()"
+                                    class="shrink-0 px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-200 text-xs font-medium transition active:scale-95">
+                                    🎲 隨機取名
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-driftwood-600 mb-1">所在縣市</label>
+                            <select id="profile-city" class="w-full bg-white border border-sand-200 rounded-2xl px-3.5 py-2 text-sm text-driftwood-700 focus:outline-none"></select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-driftwood-600 mb-1">頭像色系</label>
+                            <select id="profile-tone" onchange="syncProfileUI()" class="w-full bg-white border border-sand-200 rounded-2xl px-3.5 py-2 text-sm text-driftwood-700 focus:outline-none">
+                                <option value="ocean">海風藍</option>
+                                <option value="amber">暖陽琥珀</option>
+                                <option value="mint">薄荷鼠尾草</option>
+                                <option value="rose">珊瑚粉</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-driftwood-600 mb-2">代表符號</label>
+                            <div class="flex flex-wrap gap-1.5" id="profile-emoji-picker"></div>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 rounded-full bg-ocean-500 hover:bg-ocean-600 text-white text-sm font-medium shadow-sm transition">
+                            儲存筆友檔案
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white/95 rounded-3xl p-5 border border-ocean-200/80 shadow-sm space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-ocean-700">📊 自主學習觀察面板</h3>
+                                <p class="text-xs text-driftwood-500 mt-0.5">即時統計本地端互動指標與寫信前後測變化（去識別化）</p>
+                            </div>
+                            <span id="stat-delta-badge" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold w-fit">前後測樣本：0 筆</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="research-stats-grid"></div>
+                        <div class="bg-sand-50/80 rounded-2xl p-3.5 border border-sand-200/70 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-driftwood-600 font-medium">寫信前後「情緒壓力感」平均變化</span>
+                                    <span id="stat-stress-delta" class="font-bold text-ocean-700">—</span>
+                                </div>
+                                <div class="w-full h-2 bg-sand-200 rounded-full overflow-hidden">
+                                    <div id="stat-stress-bar" class="h-full bg-ocean-500 transition-all duration-500" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-driftwood-600 font-medium">寫信前後「表達順暢度」平均變化</span>
+                                    <span id="stat-clarity-delta" class="font-bold text-emerald-700">—</span>
+                                </div>
+                                <div class="w-full h-2 bg-sand-200 rounded-full overflow-hidden">
+                                    <div id="stat-clarity-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/90 rounded-3xl p-5 border border-sand-200 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-driftwood-700">🗺️ 台灣 22 縣市漂流足跡牆</h3>
+                                <p class="text-xs text-driftwood-500 mt-0.5">撈起並閱讀來自各縣市的瓶中信，就能點亮這座島嶼</p>
+                            </div>
+                            <span id="footprint-progress" class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-700 text-xs font-bold w-fit">已點亮 0 / 22 縣市</span>
+                        </div>
+                        <div id="city-footprint-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+                    </div>
+
+                    <div id="time-capsule-section" class="hidden space-y-3">
+                        <h3 class="font-serif text-lg font-bold text-amber-700">⏳ 寄給未來的時空瓶</h3>
+                        <div id="my-capsules-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-driftwood-700">我丟出的瓶中信</h3>
+                                <p class="text-xs text-driftwood-500 mt-0.5">記錄你封存進海裡的每一封信與漂流動態</p>
+                            </div>
+                            <button type="button" onclick="navigateTo('toss')" class="px-4 py-1.5 rounded-full bg-ocean-500 text-white text-xs font-medium hover:bg-ocean-600 transition">+ 新增一封</button>
+                        </div>
+                        <div id="my-bottles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- #dev-journal 開發者日記（純故事化製作過程，無新增/編輯表單） -->
+        <section id="route-dev-journal" class="route-section hidden fade-in max-w-3xl mx-auto space-y-6">
+            <div class="parchment-paper rounded-[2rem] p-6 sm:p-10 space-y-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-driftwood-500">
+                    <span class="px-2.5 py-1 rounded-full bg-sand-200/80 font-mono">#dev-journal</span>
+                    <button type="button" onclick="navigateTo('dev-about')" class="text-ocean-700 hover:underline font-medium">認識開發者簡介 →</button>
+                </div>
+
+                <div class="text-center border-b border-sand-200/80 pb-6 space-y-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-100/80 text-ocean-700 text-xs font-medium">📖 SeaLog 製作過程與演進紀錄</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-driftwood-700">開發者日記</h2>
+                    <p class="text-sm text-driftwood-500 max-w-lg mx-auto leading-relaxed">
+                        這裡記錄了「拾光瓶中信」一步步做出來的過程：從單一檔案介面、玻璃瓶漂流、隨機取名器，到慢遞模式與諮商心理學原型的每一次迭代。
+                    </p>
+                </div>
+
+                <div id="developer-journal-list" class="space-y-5"></div>
+
+                <div class="pt-5 border-t border-sand-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-driftwood-500">
+                    <p>拾光瓶中信 SeaLog · 自主學習歷程存檔</p>
+                    <button type="button" onclick="copyDeveloperJournal()" class="px-4 py-2 rounded-full bg-sand-100 hover:bg-sand-200 border border-sand-200 text-driftwood-600 text-xs font-medium transition">
+                        📋 複製開發者日記
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- #dev-about 開發者簡介 -->
+        <section id="route-dev-about" class="route-section hidden fade-in max-w-3xl mx-auto space-y-6">
+            <div class="parchment-paper rounded-[2rem] p-6 sm:p-10 space-y-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-driftwood-500">
+                    <span class="px-2.5 py-1 rounded-full bg-sand-200/80 font-mono">#dev-about</span>
+                    <button type="button" onclick="navigateTo('dev-journal')" class="text-ocean-700 hover:underline font-medium">閱讀製作過程日記 →</button>
+                </div>
+
+                <div class="text-center border-b border-sand-200/80 pb-6 space-y-3">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-ocean-100 text-ocean-700 flex items-center justify-center text-3xl shadow-sm">🌱</div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-medium">16 歲高中生 · 自主學習發起人</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-driftwood-700">開發者簡介</h2>
+                    <p class="text-sm text-driftwood-600 max-w-xl mx-auto leading-relaxed font-serif">
+                        一位16歲高中生的一個念頭促使他製作這個網站——在演算法與即時已讀之間，替台灣人留一片能安靜寫信、遇見筆友的海。
+                    </p>
+                </div>
+
+                <div class="space-y-5 font-serif text-sm sm:text-base text-driftwood-700/95 leading-[1.9]">
+                    <div class="bg-white/85 rounded-3xl p-5 border border-sand-200 space-y-2">
+                        <h3 class="font-bold text-ocean-700 text-base">💭 緣起：一個 16 歲高中生的念頭</h3>
+                        <p>
+                            一位16歲高中生的一個念頭促使他製作這個網站。在升學壓力、課業節奏與社群媒體的雙重包圍下，我常常發現身邊的同學明明有很多話想說，卻不知道該發在限時動態還是傳給誰。公開貼文容易引來比較與焦慮，私訊又怕被已讀不回或打擾到對方。我開始好奇：如果把寫日記變成「丟瓶中信」，是不是就能卸下一點防備？
+                        </p>
+                    </div>
+
+                    <div class="bg-white/85 rounded-3xl p-5 border border-sand-200 space-y-2">
+                        <h3 class="font-bold text-ocean-700 text-base">🇹🇼 對台灣匿名書寫與筆友文化的想法</h3>
+                        <p>
+                            台灣是一座被海包圍的島嶼，我們對「縣市日常」、「夜市與宵夜」、「海風與雨聲」有著很深的集體記憶。我希望這個網站不只是冰冷的樹洞，而是能保留台灣生活感與筆友溫度的空間——用「形容詞＋動物」取代生硬的編號，用「慢遞模式」取代秒回焦慮，讓陌生人之間有機會建立真誠、有邊界感的一對一交流。
+                        </p>
+                    </div>
+
+                    <div class="bg-white/85 rounded-3xl p-5 border border-sand-200 space-y-2">
+                        <h3 class="font-bold text-ocean-700 text-base">🧠 結合諮商與社會心理學的自主學習</h3>
+                        <p>
+                            在高中自主學習裡，我不想只做一個「看起來很可愛的網頁」，更想驗證介面設計如何影響人的心理狀態。因此我把自我揭露、社會滲透理論、同理心傾聽引導、前後測自評與危機倫理護欄放進原型裡，希望在練習寫程式的同時，也學會更溫柔地理解自己與他人。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-sand-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-driftwood-500">
+                    <span>⚠️ 研究倫理與免責：本原型非專業心理諮商或醫療管道</span>
+                    <button type="button" onclick="openHelpModal(false)" class="px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-medium transition">查看台灣求助資源</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- #settings 設置 -->
+        <section id="route-settings" class="route-section hidden fade-in max-w-2xl mx-auto space-y-6">
+            <div class="parchment-paper rounded-[2rem] p-6 sm:p-8 space-y-6">
+                <div class="flex items-center justify-between gap-2 text-xs text-driftwood-500">
+                    <span class="px-2.5 py-1 rounded-full bg-sand-200/80 font-mono">#settings</span>
+                    <span>本機儲存設定</span>
+                </div>
+
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-driftwood-700">設置</h2>
+                    <p class="text-sm text-driftwood-500 mt-1">調整海面氛圍、白噪音音量、筆友慢遞預設與自主學習資料。</p>
+                </div>
+
+                <div class="bg-white/85 rounded-2xl p-4 border border-sand-200 space-y-2.5">
+                    <label for="setting-theme-select" class="block text-sm font-bold text-ocean-700">🌅 海面天色模式</label>
+                    <select id="setting-theme-select" onchange="setThemePreference(this.value)"
+                        class="w-full bg-sand-50 border border-sand-200 rounded-2xl px-3.5 py-2.5 text-sm text-driftwood-700 focus:outline-none">
+                        <option value="auto">✨ 自動跟隨時間（清晨／晴空／夕陽／星空）</option>
+                        <option value="dawn">🌅 清晨粉橘</option>
+                        <option value="day">☀️ 晴空海藍</option>
+                        <option value="sunset">🌇 夕陽晚霞</option>
+                        <option value="night">🌙 星空月光</option>
+                    </select>
+                </div>
+
+                <div class="bg-white/85 rounded-2xl p-4 border border-sand-200 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-sm font-bold text-ocean-700">🎧 離線白噪音開關與音量</p>
+                            <p class="text-xs text-driftwood-500">使用 Web Audio API 即時合成，無需外部音檔。</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="toggleAmbientSound('wave')" class="px-3 py-1.5 rounded-full bg-ocean-100 hover:bg-ocean-200 text-ocean-700 text-xs font-medium transition">🌊 海浪</button>
+                            <button type="button" onclick="toggleAmbientSound('rain')" class="px-3 py-1.5 rounded-full bg-ocean-100 hover:bg-ocean-200 text-ocean-700 text-xs font-medium transition">🌧️ 細雨</button>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs text-driftwood-600">
+                            <span>白噪音音量</span>
+                            <span id="setting-volume-val" class="font-bold text-ocean-700">70%</span>
+                        </div>
+                        <input type="range" id="setting-volume-slider" min="0" max="100" value="70" oninput="setAudioVolume(this.value)" class="w-full accent-ocean-500">
+                    </div>
+                </div>
+
+                <div class="bg-white/85 rounded-2xl p-4 border border-sand-200 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-bold text-ocean-700">🕊️ 筆友慢遞模式預設</p>
+                        <p class="text-xs text-driftwood-500 mt-0.5">開啟後，進入筆友信箱會預設勾選慢遞漂流（3 秒送達）。</p>
+                    </div>
+                    <input type="checkbox" id="setting-slowpost-checkbox" onchange="setSlowPostDefault(this.checked)" class="w-5 h-5 accent-ocean-500 cursor-pointer shrink-0">
+                </div>
+
+                <div class="bg-rose-50/80 rounded-2xl p-4 border border-rose-200 space-y-2">
+                    <p class="text-sm font-bold text-rose-700">🫶 危機與求助資源說明</p>
+                    <p class="text-xs text-rose-800/90 leading-relaxed">
+                        本網站為高中自主學習原型，非醫療或專業諮商管道。若偵測到高風險詞彙會先溫柔攔截並顯示專線：
+                        <strong>1925 安心專線</strong>、<strong>1995 生命線</strong>、<strong>1980 張老師專線</strong>。
+                    </p>
+                    <button type="button" onclick="openHelpModal(false)" class="px-4 py-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-medium transition">開啟完整求助資源視窗</button>
+                </div>
+
+                <div class="bg-white/85 rounded-2xl p-4 border border-sand-200 space-y-3">
+                    <p class="text-sm font-bold text-ocean-700">📦 觀察數據與本機資料管理</p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="button" onclick="exportResearchData()" class="px-4 py-2 rounded-full bg-ocean-500 hover:bg-ocean-600 text-white text-xs font-medium transition">⬇ 匯出觀察數據 (JSON)</button>
+                        <button type="button" onclick="resetDemoData()" class="px-4 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-200 text-xs font-medium transition">重設為範例資料</button>
+                        <button type="button" onclick="clearAllLocalData()" class="px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium transition">清除全部本機資料</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-sand-100/80 border-t border-sand-200 py-4 px-4 text-center text-[11px] text-driftwood-500 mb-16 lg:mb-0">
+        <p>
+            拾光瓶中信 (SeaLog) 為高中「諮商與社會心理學」自主學習原型，非專業心理諮商或醫療管道。所有資料僅存於瀏覽器本機。
+            <button type="button" onclick="openHelpModal(false)" class="underline text-ocean-700 font-medium ml-1">查看台灣 24 小時求助資源</button>
+        </p>
+    </footer>
+
+    <!-- 手機版底部導覽列（右下角固定為「選單」） -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-sand-50/95 backdrop-blur-md border-t border-sand-200 flex items-center justify-around py-2 px-1">
+        <button type="button" data-route="sea" onclick="navigateTo('sea')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl text-[11px]"><span>🌊</span><span>海域</span></button>
+        <button type="button" data-route="toss" onclick="navigateTo('toss')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl text-[11px]"><span>🪶</span><span>丟瓶</span></button>
+        <button type="button" data-route="mail" onclick="navigateTo('mail')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl text-[11px]"><span>✉️</span><span>信箱</span></button>
+        <button type="button" data-route="coast" onclick="navigateTo('coast')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl text-[11px]"><span>🏝️</span><span>海岸</span></button>
+        <button type="button" data-route="menu" onclick="openMenuDrawer()" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl text-[11px]"><span>☰</span><span>選單</span></button>
+    </nav>
+
+    <!-- 桌機版右下角固定選單按鈕（輔助入口） -->
+    <button type="button" onclick="openMenuDrawer()" aria-label="開啟選單"
+        class="hidden lg:flex fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-medium shadow-lg items-center gap-2 transition">
+        <span>☰</span><span>選單</span>
+    </button>
+
+    <!-- 選單抽屜 -->
+    <div id="menu-drawer" class="hidden fixed inset-0 z-[80] bg-ocean-700/45 backdrop-blur-sm flex justify-end sm:items-center sm:justify-center p-0 sm:p-4" onclick="handleMenuBackdropClick(event)">
+        <div class="parchment-paper w-full max-w-md h-full sm:h-auto sm:rounded-[2rem] p-6 fade-in flex flex-col justify-between overflow-y-auto">
+            <div class="space-y-5">
+                <div class="flex items-center justify-between border-b border-sand-200/80 pb-4">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-driftwood-700">SeaLog 選單</h3>
+                        <p class="text-xs text-driftwood-500">探索路徑、開發者故事與本機設置</p>
+                    </div>
+                    <button type="button" onclick="closeMenuDrawer()" class="w-9 h-9 rounded-full bg-sand-200/70 hover:bg-sand-200 text-driftwood-700 font-bold">✕</button>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-[11px] font-bold tracking-wider text-driftwood-500 uppercase px-1">核心路徑</p>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <button type="button" onclick="navigateFromMenu('sea')" class="p-2.5 rounded-2xl bg-sand-100 hover:bg-sand-200/80 text-driftwood-700 font-medium text-left">🌊 漂流海域</button>
+                        <button type="button" onclick="navigateFromMenu('toss')" class="p-2.5 rounded-2xl bg-sand-100 hover:bg-sand-200/80 text-driftwood-700 font-medium text-left">🪶 丟出瓶子</button>
+                        <button type="button" onclick="navigateFromMenu('mail')" class="p-2.5 rounded-2xl bg-sand-100 hover:bg-sand-200/80 text-driftwood-700 font-medium text-left">✉️ 筆友信箱</button>
+                        <button type="button" onclick="navigateFromMenu('coast')" class="p-2.5 rounded-2xl bg-sand-100 hover:bg-sand-200/80 text-driftwood-700 font-medium text-left">🏝️ 我的海岸</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-[11px] font-bold tracking-wider text-driftwood-500 uppercase px-1">開發者與設置路徑</p>
+                    <button type="button" onclick="navigateFromMenu('dev-journal')" class="w-full p-3.5 rounded-2xl bg-white/85 hover:bg-white border border-sand-200 text-left flex items-center justify-between transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-ocean-100 text-ocean-700 flex items-center justify-center text-lg">📖</span>
+                            <div>
+                                <p class="text-sm font-bold text-driftwood-700">開發者日記</p>
+                                <p class="text-[11px] text-driftwood-500">故事化記錄製作過程與迭代（#dev-journal）</p>
+                            </div>
+                        </div>
+                        <span class="text-driftwood-400">›</span>
+                    </button>
+                    <button type="button" onclick="navigateFromMenu('dev-about')" class="w-full p-3.5 rounded-2xl bg-white/85 hover:bg-white border border-sand-200 text-left flex items-center justify-between transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">🌱</span>
+                            <div>
+                                <p class="text-sm font-bold text-driftwood-700">開發者簡介</p>
+                                <p class="text-[11px] text-driftwood-500">16 歲高中生的初心與想法（#dev-about）</p>
+                            </div>
+                        </div>
+                        <span class="text-driftwood-400">›</span>
+                    </button>
+                    <button type="button" onclick="navigateFromMenu('settings')" class="w-full p-3.5 rounded-2xl bg-white/85 hover:bg-white border border-sand-200 text-left flex items-center justify-between transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-sand-200 text-driftwood-700 flex items-center justify-center text-lg">⚙️</span>
+                            <div>
+                                <p class="text-sm font-bold text-driftwood-700">設置</p>
+                                <p class="text-[11px] text-driftwood-500">天色、白噪音音量、慢遞預設與資料（#settings）</p>
+                            </div>
+                        </div>
+                        <span class="text-driftwood-400">›</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-sand-200/80 flex items-center justify-between text-xs text-driftwood-500">
+                <button type="button" onclick="closeMenuDrawer(); openHelpModal(false);" class="text-rose-600 font-medium hover:underline">🫶 1925 / 1995 / 1980 求助</button>
+                <span>v3.3 · Hash Router</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 仿舊信紙閱讀 Modal -->
+    <div id="letter-modal" class="hidden fixed inset-0 z-50 bg-ocean-700/45 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="parchment-paper rounded-[2rem] max-w-lg w-full p-6 sm:p-7 fade-in relative my-8">
+            <div class="absolute top-5 right-5 w-14 h-14 rounded-full border-2 border-dashed border-driftwood-500/35 flex flex-col items-center justify-center text-[9px] text-driftwood-500/70 rotate-12 pointer-events-none">
+                <span class="font-bold">SEALOG</span>
+                <span id="letter-stamp-city">臺灣</span>
+            </div>
+
+            <div class="flex items-center gap-3 mb-4 pr-14">
+                <div id="letter-avatar" class="w-12 h-12 rounded-full bg-ocean-100 flex items-center justify-center text-2xl shadow-sm shrink-0"></div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="letter-author" class="font-serif font-bold text-driftwood-700"></span>
+                        <span id="letter-city" class="text-[11px] px-2.5 py-0.5 rounded-full bg-sand-200/80 text-driftwood-600"></span>
+                    </div>
+                    <p id="letter-meta" class="text-xs text-driftwood-500 mt-0.5"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap mb-3">
+                <span id="letter-color-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full"></span>
+                <span id="letter-tag-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700"></span>
+            </div>
+
+            <div class="border-t border-b border-dashed border-driftwood-500/25 py-4 my-3 space-y-3">
+                <h3 id="letter-title" class="font-serif text-xl font-bold text-driftwood-700 leading-snug"></h3>
+                <p id="letter-content" class="font-serif text-sm sm:text-base text-driftwood-700/95 leading-[1.85] whitespace-pre-wrap"></p>
+                <div id="letter-reflection-box" class="hidden mt-3 p-3.5 rounded-2xl bg-ocean-100/50 border border-ocean-200/70 text-xs text-driftwood-700 space-y-1.5">
+                    <p class="font-bold text-ocean-700">🧠 寄信人的情緒與認知筆記</p>
+                    <p id="letter-ref-thought" class="hidden"></p>
+                    <p id="letter-ref-need" class="hidden"></p>
+                    <p id="letter-ref-expect" class="hidden"></p>
+                </div>
+            </div>
+
+            <div id="letter-empathy-guide" class="mb-4 p-3 rounded-2xl bg-amber-50/90 border border-amber-200/70 space-y-2">
+                <p class="text-[11px] text-amber-900 leading-relaxed">
+                    💡 <strong>同理心小提醒：</strong>回信前，試著<strong>先複述對方的感受</strong>，再分享你的想法，避免急著給建議。
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="quickSupportReply('聽起來你今天真的不容易，謝謝你願意寫下來。')" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-200 text-[11px] text-amber-800 transition">🫶 聽起來真的不容易</button>
+                    <button type="button" onclick="quickSupportReply('我在這裡陪你，不用急著找到答案。')" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-200 text-[11px] text-amber-800 transition">🌊 我在這裡陪你</button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                <button type="button" onclick="patCurrentBottle()" id="btn-pat-bottle" class="px-4 py-2.5 rounded-full text-sm font-medium bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition flex items-center justify-center gap-1.5">
+                    <span>❤️ 暖心拍拍</span>
+                    <span id="letter-likes-count" class="font-bold">0</span>
+                </button>
+                <div class="flex items-center gap-2 justify-end">
+                    <button type="button" onclick="closeLetterModal()" class="px-4 py-2.5 rounded-full text-sm font-medium bg-sand-200/80 text-driftwood-700 hover:bg-sand-200 transition">放回海裡</button>
+                    <button type="button" onclick="replyAsPenpal()" id="btn-reply-penpal" class="px-5 py-2.5 rounded-full text-sm font-medium bg-ocean-500 hover:bg-ocean-600 text-white shadow-sm transition">🪶 回信成為筆友</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 寫信後測 Modal -->
+    <div id="post-test-modal" class="hidden fixed inset-0 z-[70] bg-ocean-700/45 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="parchment-paper rounded-[2rem] max-w-sm w-full p-6 fade-in space-y-4">
+            <div class="text-center">
+                <div class="text-3xl mb-1">🌊</div>
+                <h3 class="font-serif text-lg font-bold text-driftwood-700">信件已封瓶保存</h3>
+                <p class="text-xs text-driftwood-500 mt-1">花 3 秒記錄一下「寫完之後」的感覺（後測）</p>
+            </div>
+            <div class="space-y-3 text-xs bg-white/80 rounded-2xl p-4 border border-sand-200">
+                <div>
+                    <div class="flex justify-between mb-1 text-driftwood-600">
+                        <span>寫完後的情緒壓力感</span>
+                        <span id="post-stress-val" class="font-bold text-ocean-700">3</span>
+                    </div>
+                    <input type="range" id="post-stress" min="1" max="5" value="3" oninput="document.getElementById('post-stress-val').textContent=this.value" class="w-full accent-ocean-500">
+                </div>
+                <div>
+                    <div class="flex justify-between mb-1 text-driftwood-600">
+                        <span>寫完後的表達順暢度</span>
+                        <span id="post-clarity-val" class="font-bold text-emerald-700">4</span>
+                    </div>
+                    <input type="range" id="post-clarity" min="1" max="5" value="4" oninput="document.getElementById('post-clarity-val').textContent=this.value" class="w-full accent-emerald-500">
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="closePostTestModal(false)" class="flex-1 py-2 rounded-full bg-sand-200 text-driftwood-700 text-xs font-medium">略過</button>
+                <button type="button" onclick="closePostTestModal(true)" class="flex-1 py-2 rounded-full bg-ocean-500 text-white text-xs font-medium">儲存後測</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 台灣 24 小時求助資源 Modal -->
+    <div id="help-modal" class="hidden fixed inset-0 z-[95] bg-ocean-700/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="parchment-paper rounded-[2rem] max-w-md w-full p-6 sm:p-7 fade-in space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-2">🫶</div>
+                <h3 id="help-modal-title" class="font-serif text-xl font-bold text-driftwood-700">你不需要一個人扛著</h3>
+                <p id="help-modal-subtitle" class="text-xs text-driftwood-600 mt-1 leading-relaxed">
+                    本平台為學生自主學習原型，非專業心理諮商或醫療管道。若此刻感到沉重或需要即時陪伴，請聯絡台灣免費專業支持專線：
+                </p>
+            </div>
+            <div class="space-y-2.5 text-sm">
+                <a href="tel:1925" class="flex items-center justify-between p-3.5 rounded-2xl bg-rose-50 border border-rose-200 hover:bg-rose-100 transition">
+                    <div><p class="font-bold text-rose-700">衛福部安心專線</p><p class="text-[11px] text-rose-600">24 小時免費心理諮詢</p></div>
+                    <span class="font-serif font-bold text-lg text-rose-700">1925</span>
+                </a>
+                <a href="tel:1995" class="flex items-center justify-between p-3.5 rounded-2xl bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
+                    <div><p class="font-bold text-amber-800">生命線協談專線</p><p class="text-[11px] text-amber-700">24 小時情緒危機支持</p></div>
+                    <span class="font-serif font-bold text-lg text-amber-800">1995</span>
+                </a>
+                <a href="tel:1980" class="flex items-center justify-between p-3.5 rounded-2xl bg-ocean-100/70 border border-ocean-200 hover:bg-ocean-100 transition">
+                    <div><p class="font-bold text-ocean-700">張老師輔導專線</p><p class="text-[11px] text-ocean-600">傾聽與青少年輔導支持</p></div>
+                    <span class="font-serif font-bold text-lg text-ocean-700">1980</span>
+                </a>
+            </div>
+            <button type="button" onclick="closeHelpModal()" class="w-full py-2.5 rounded-full bg-ocean-500 hover:bg-ocean-600 text-white text-sm font-medium transition">我知道了，謝謝你</button>
+        </div>
+    </div>
+
+    <script>
+        const TAIWAN_CITIES = [
+            '臺北市', '新北市', '基隆市', '桃園市', '新竹市', '新竹縣',
+            '苗栗縣', '臺中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣',
+            '臺南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣',
+            '澎湖縣', '金門縣', '連江縣'
+        ];
+        const VALID_ROUTES = ['sea', 'toss', 'mail', 'coast', 'dev-journal', 'dev-about', 'settings'];
+        const MOOD_TAGS = ['#需要抱抱', '#今日小確幸', '#求推薦', '#純粹炫耀', '#深夜聊聊'];
+
+        const BOTTLE_THEMES = {
+            blue:  { name: '晴空藍・日常', body: '#9CD4EC', rim: '#5DA6C6', highlight: '#E5F5FC', badge: 'bg-sky-100 text-sky-700 border border-sky-200' },
+            amber: { name: '琥珀金・傾訴', body: '#F4C97A', rim: '#C9923B', highlight: '#FEF4DC', badge: 'bg-amber-100 text-amber-800 border border-amber-200' },
+            mint:  { name: '薄荷綠・療癒', body: '#9CE0C2', rim: '#57A986', highlight: '#E5F9F0', badge: 'bg-emerald-100 text-emerald-700 border border-emerald-200' },
+            coral: { name: '珊瑚粉・微甜', body: '#F7B2B7', rim: '#CE787E', highlight: '#FDE8EA', badge: 'bg-rose-100 text-rose-700 border border-rose-200' },
+            glow:  { name: '夜光瓶・限定', body: '#7CE8F5', rim: '#0E9CB0', highlight: '#E8FEFF', badge: 'bg-cyan-100 text-cyan-800 border border-cyan-300' },
+            shell: { name: '貝殼瓶・限定', body: '#FFE4CE', rim: '#D49474', highlight: '#FFF8F2', badge: 'bg-orange-100 text-orange-800 border border-orange-200' },
+            kraft: { name: '復古牛皮紙・限定', body: '#D9B990', rim: '#8C6239', highlight: '#F2E4CE', badge: 'bg-[#F0E3D1] text-[#6E4C2C] border border-[#D4B996]' }
+        };
+
+        const AVATAR_TONES = {
+            ocean: 'bg-ocean-100 text-ocean-700 border-2 border-ocean-300',
+            amber: 'bg-amber-100 text-amber-800 border-2 border-amber-300',
+            mint:  'bg-emerald-100 text-emerald-800 border-2 border-emerald-300',
+            rose:  'bg-rose-100 text-rose-700 border-2 border-rose-300'
+        };
+
+        const DAILY_PROMPTS = [
+            '今天吃過最讓你開心的一口食物是什麼？',
+            '如果現在能搭高鐵去任何一個縣市，你想去哪裡？',
+            '寫下一件今天其實很微不足道、但你想記住的小事。',
+            '最近循環播放的一首歌是什麼？為什麼喜歡它？',
+            '今天的你，最想對自己說哪一句溫柔的話？',
+            '推薦一個你私藏的散步路線或放鬆角落給陌生人。',
+            '今天路上看到最有感覺的一幕是什麼？'
+        ];
+
+        const PROFILE_EMOJIS = ['🐚', '🌊', '⛵', '🐈', '☕', '🌙', '🌻', '📮', '🕊️', '🍵'];
+
+        const RANDOM_ADJECTIVES = [
+            '想睡覺的', '愛喝珍奶的', '曬太陽的', '迷路中的', '閃閃發光的',
+            '剛洗完澡的', '微醺的', '慢半拍的', '愛發呆的', '偷偷溜走的',
+            '溫柔的', '社恐但友善的', '勇敢的', '吹海風的', '等日落的',
+            '吃飽飽的', '好奇的', '安靜的', '剛睡醒的', '愛聽雨的'
+        ];
+
+        const RANDOM_ANIMALS = [
+            '水豚', '樹懶', '柴犬', '狐狸', '小浣熊', '松鼠', '黑熊', '穿山甲', '刺蝟', '石虎',
+            '台灣藍鵲', '麻雀', '企鵝', '貓頭鷹', '白鷺鷥', '翠鳥', '綠繡眼', '海鷗',
+            '海龜', '鯨魚', '海豚', '海獺', '小丑魚', '水母', '河豚', '鬼蝠魟', '招潮蟹',
+            '螢火蟲', '獨角仙', '瓢蟲', '蝴蝶', '蜻蜓', '蜜蜂', '螳螂'
+        ];
+
+        const CRISIS_KEYWORDS = ['想死', '自殺', '不想活', '消失算了', '割腕', '撐不下去', '結束生命', '活著好累想離開'];
+
+        const DEVELOPER_JOURNAL_CHAPTERS = [
+            { chapter: '第 1 篇', title: '單一檔案起手式：先讓海面能呼吸', tag: '架構 · 視覺定調', content: '一開始我把整座海放進同一個 HTML 檔案裡，用米白紙感、鼠尾草綠與漸層海浪搭出不刺眼的文青色調。先做出能搖曳的玻璃瓶與仿舊信紙，讓「撿瓶中信」這件事在第一秒就有手感。' },
+            { chapter: '第 2 篇', title: '加上台灣 22 縣市與「形容詞＋動物」取名器', tag: '互動 · 自我揭露', content: '匿名者編號太冷冰冰，於是我寫了跨物種的隨機取名器——從水豚、台灣藍鵲到螢火蟲與鬼蝠魟，再搭配 22 縣市足跡牆，讓大家在保護隱私的同時也能收集島嶼的風景。' },
+            { chapter: '第 3 篇', title: '用程式合成海浪與細雨，把時間放進海裡', tag: '氛圍 · 慢遞模式', content: '為了不依賴外部音檔，我用 Web Audio API 即時合成海浪與細雨白噪音，並讓天色隨台灣時間流轉。在筆友信箱裡加入「慢遞模式」，刻意把已讀秒回換成等待漂流的浪漫。' },
+            { chapter: '第 4 篇', title: '把諮商與社會心理學放進原型', tag: '研究 · 倫理護欄', content: '帶著自主學習的問題意識，我補上了選填的微型情緒／認知反思框、1–5 分前後測自評、回信前的同理心小提醒，以及遇到高風險詞彙時的溫柔攔截與 1925／1995／1980 求助入口。' },
+            { chapter: '第 5 篇', title: '拆出「選單」與獨立路由，準備上線公開', tag: '重構 · Hash Router', content: '當功能變多，把「開發者日記」、「開發者簡介」與「設置」收進右下角選單與 hash 路由（#dev-journal、#dev-about、#settings），讓閱讀故事、查閱設定與撿瓶中信互不干擾。' }
+        ];
+
+        const LS_PROFILE = 'sealog_v3_profile';
+        const LS_BOTTLES = 'sealog_v3_bottles';
+        const LS_THREADS = 'sealog_v3_threads';
+        const LS_FOOTPRINT = 'sealog_v3_footprint';
+        const LS_THEME = 'sealog_v3_theme';
+        const LS_SLOWPOST = 'sealog_v3_slowpost';
+        const LS_STATS = 'sealog_v3_stats';
+        const LS_VOLUME = 'sealog_v3_volume';
+
+        const state = {
+            route: 'sea',
+            selectedTag: 'all',
+            selectedBottleColor: 'blue',
+            activeBottleId: null,
+            activePartnerId: null,
+            themePref: 'auto',
+            soundMode: 'off',
+            audioVolume: 0.7,
+            slowPostMode: false,
+            promptIndex: 0,
+            unlockedCities: ['臺南市', '高雄市', '花蓮縣'],
+            pendingPreTest: null,
+            stats: { pickedCount: 0, repliedCount: 0, messagesSent: 0, slowMessagesSent: 0, tests: [] },
+            profile: { id: 'me-local-user', nickname: '拾光旅人', city: '臺南市', emoji: '🐚', tone: 'ocean' },
+            bottles: [],
+            threads: {}
+        };
+
+        function getDefaultBottles() {
+            const now = Date.now();
+            return [
+                { id: 'sample-1', authorId: 'u-tainan', authorName: '阿明愛喝湯', city: '臺南市', district: '中西區', emoji: '🥣', color: 'blue', tag: '#今日小確幸', weather: '微風 🌬️', privacy: 'public', title: '凌晨五點去喝了一碗溫體牛肉湯', content: '凌晨五點去喝了一碗溫體牛肉湯，突然覺得生活也沒有那麼難。\n\n清晨的臺南街頭安靜又溫柔，熱湯一口喝下肚，整個人都被喚醒了。', reflection: { thought: '', need: '想記錄下被食物安慰的瞬間', expect: '分享類似經驗' }, likes: 12, likedByMe: false, isTimeCapsule: false, createdAt: new Date(now - 2100000).toISOString() },
+                { id: 'sample-2', authorId: 'u-taipei', authorName: '板南線小蝸牛', city: '臺北市', district: '信義區', emoji: '🚇', color: 'amber', tag: '#深夜聊聊', weather: '傍晚 🌇', privacy: 'public', title: '下班搭板南線看到窗外的台北101', content: '下班搭板南線回家，看到車窗外倒映的台北101，想找個不認識的人聊聊。', reflection: { thought: '覺得自己每天都在重複一樣的通勤', need: '只是想找人說說話', expect: '只要陪伴與傾聽' }, likes: 9, likedByMe: false, isTimeCapsule: false, createdAt: new Date(now - 6600000).toISOString() },
+                { id: 'sample-3', authorId: 'u-kaohsiung', authorName: '鹽埕的海風', city: '高雄市', district: '鹽埕區', emoji: '🌊', color: 'shell', tag: '#今日小確幸', weather: '微風 🌬️', privacy: 'public', title: '傍晚去駁二散步吹海風', content: '傍晚去駁二散步吹海風，如果你也在這附近，希望你今晚好眠。', reflection: null, likes: 15, likedByMe: false, isTimeCapsule: false, createdAt: new Date(now - 14400000).toISOString() },
+                { id: 'sample-4', authorId: 'u-taichung', authorName: '草悟道貓咪', city: '臺中市', district: '西區', emoji: '☕', color: 'kraft', tag: '#需要抱抱', weather: '下雨 🌧️', privacy: 'public', title: '在勤美草悟道買了一杯手沖咖啡', content: '在勤美草悟道買了一杯手沖咖啡，有人也喜歡在下雨天發呆嗎？', reflection: { thought: '擔心進度落後，但身體真的很累', need: '允許自己休息半小時', expect: '只要陪伴與傾聽' }, likes: 7, likedByMe: false, isTimeCapsule: false, createdAt: new Date(now - 22800000).toISOString() },
+                { id: 'sample-5', authorId: 'u-hualien', authorName: '七星潭拾石人', city: '花蓮縣', district: '新城鄉', emoji: '🐚', color: 'glow', tag: '#純粹炫耀', weather: '晴天 ☀️', privacy: 'public', title: '今天的太平洋藍得像假的', content: '今天的太平洋藍得像假的，把一份好心情裝進夜光瓶裡送給需要的你。', reflection: null, likes: 21, likedByMe: false, isTimeCapsule: false, createdAt: new Date(now - 36000000).toISOString() },
+                { id: 'sample-6', authorId: 'u-hsinchu', authorName: '工程師小柴', city: '新竹市', district: '東區', emoji: '🍟', color: 'coral', tag: '#求推薦', weather: '多雲 ⛅', privacy: 'public', title: '加班到現在剛出來，宵夜大抉擇', content: '加班到現在剛出來，宵夜猶豫要吃滷肉飯還是鹽酥雞，求筆友推薦。', reflection: null, likes: 14, likedByMe: false, isTimeCapsule: false, createdAt: new Date(now - 46800000).toISOString() }
+            ];
+        }
+
+        function getDefaultThreads() {
+            return {
+                'u-hualien': {
+                    partner: { id: 'u-hualien', nickname: '七星潭拾石人', city: '花蓮縣・新城鄉', emoji: '🐚' },
+                    messages: [
+                        { senderId: 'system', text: '歡迎來到拾光瓶中信！這是一封來自花蓮的問候信 ✉️', time: new Date(Date.now() - 1200000).toISOString() },
+                        { senderId: 'u-hualien', text: '嗨！謝謝你撿起我的夜光瓶，今天的花蓮海風很舒服，你那邊的天氣還好嗎？', time: new Date(Date.now() - 1080000).toISOString() }
+                    ]
+                }
+            };
+        }
+
+        function getBottleSVG(colorKey) {
+            const t = BOTTLE_THEMES[colorKey] || BOTTLE_THEMES.blue;
+            const decor = colorKey === 'shell'
+                ? '<path d="M26 70 Q32 63 38 70 Q35 76 32 76 Q29 76 26 70 Z" fill="#FFF7ED" stroke="#C98A6C" stroke-width="1.2"/>'
+                : colorKey === 'kraft'
+                ? '<rect x="20" y="54" width="24" height="12" rx="1.5" fill="#FBF5E6" stroke="#8C6239" stroke-width="1"/>'
+                : colorKey === 'glow'
+                ? '<circle cx="32" cy="52" r="3" fill="#FFFFFF" opacity="0.9"/>'
+                : '';
+            return `
+                <svg viewBox="0 0 64 92" class="w-16 h-24 sm:w-20 sm:h-28 drop-shadow-md">
+                    <rect x="24" y="4" width="16" height="10" rx="2" fill="#B68A5C" stroke="#855E3A" stroke-width="1.5"/>
+                    <path d="M23 14 H41 V22 L49 38 V78 C49 84 44 88 32 88 C20 88 15 84 15 78 V38 L23 22 Z" fill="${t.body}" fill-opacity="0.9" stroke="${t.rim}" stroke-width="2.2" stroke-linejoin="round"/>
+                    <g transform="rotate(-14 32 58)">
+                        <rect x="24" y="41" width="16" height="33" rx="3" fill="#FBF5E6" stroke="#C8B696" stroke-width="1.2"/>
+                        <path d="M24 57 H40" stroke="#D96B6B" stroke-width="2.5"/>
+                    </g>
+                    ${decor}
+                    <path d="M22 39 V72" stroke="${t.highlight}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+                </svg>
+            `;
+        }
+
+        // ===== 白噪音合成器 =====
+        let audioCtx = null, activeGainNode = null, activeAudioStop = null;
+        function stopAmbientSound() {
+            try { if (activeAudioStop) activeAudioStop(); } catch (e) {}
+            activeAudioStop = null; activeGainNode = null;
+        }
+        function setAudioVolume(val) {
+            const pct = Math.max(0, Math.min(100, Number(val) || 0));
+            state.audioVolume = pct / 100;
+            try { localStorage.setItem(LS_VOLUME, String(state.audioVolume)); } catch (e) {}
+            document.getElementById('setting-volume-val').textContent = `${pct}%`;
+            document.getElementById('setting-volume-slider').value = String(pct);
+            if (activeGainNode && audioCtx) {
+                const base = state.soundMode === 'wave' ? 0.22 : 0.14;
+                activeGainNode.gain.setTargetAtTime(base * state.audioVolume, audioCtx.currentTime, 0.05);
+            }
+        }
+        function startWaveSound() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 4, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            let lastOut = 0;
+            for (let i = 0; i < data.length; i++) {
+                const white = Math.random() * 2 - 1;
+                lastOut = (lastOut + 0.02 * white) / 1.02;
+                data[i] = lastOut * 2.8;
+            }
+            const noise = audioCtx.createBufferSource(); noise.buffer = buffer; noise.loop = true;
+            const filter = audioCtx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 380;
+            const gain = audioCtx.createGain(); gain.gain.value = 0.22 * state.audioVolume;
+            activeGainNode = gain;
+            noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); noise.start();
+            activeAudioStop = () => { try { noise.stop(); } catch (e) {} };
+        }
+        function startRainSound() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.45;
+            const noise = audioCtx.createBufferSource(); noise.buffer = buffer; noise.loop = true;
+            const filter = audioCtx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 1100;
+            const gain = audioCtx.createGain(); gain.gain.value = 0.14 * state.audioVolume;
+            activeGainNode = gain;
+            noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); noise.start();
+            activeAudioStop = () => { try { noise.stop(); } catch (e) {} };
+        }
+        function toggleAmbientSound(mode) {
+            stopAmbientSound();
+            const waveBtn = document.getElementById('btn-audio-wave');
+            const rainBtn = document.getElementById('btn-audio-rain');
+            const offCls = 'px-2.5 py-1.5 rounded-full bg-sand-100 hover:bg-sand-200 border border-sand-200 text-driftwood-700 text-xs font-medium transition flex items-center gap-1';
+            const onCls = 'px-2.5 py-1.5 rounded-full bg-ocean-500 border border-ocean-500 text-white text-xs font-medium transition flex items-center gap-1 shadow-sm';
+            if (state.soundMode === mode) {
+                state.soundMode = 'off'; waveBtn.className = offCls; rainBtn.className = offCls;
+                showToast('已關閉環境白噪音'); return;
+            }
+            state.soundMode = mode;
+            waveBtn.className = mode === 'wave' ? onCls : offCls;
+            rainBtn.className = mode === 'rain' ? onCls : offCls;
+            if (mode === 'wave') { startWaveSound(); showToast('已開啟療癒海浪聲 🌊'); }
+            else { startRainSound(); showToast('已開啟溫柔細雨聲 🌧️'); }
+        }
+
+        // ===== 天色主題 =====
+        function getAutoThemeByHour() {
+            const h = new Date().getHours();
+            if (h >= 5 && h < 9) return 'dawn';
+            if (h >= 9 && h < 16) return 'day';
+            if (h >= 16 && h < 19) return 'sunset';
+            return 'night';
+        }
+        function applyOceanTheme() {
+            const stage = document.getElementById('ocean-stage');
+            const celestial = document.getElementById('sky-celestial');
+            const stars = document.getElementById('sky-stars');
+            if (!stage) return;
+            const effective = state.themePref === 'auto' ? getAutoThemeByHour() : state.themePref;
+            stage.classList.remove('theme-dawn', 'theme-day', 'theme-sunset', 'theme-night');
+            stage.classList.add('theme-' + effective);
+            const meta = { auto: ['✨', '自動'], dawn: ['🌅', '清晨'], day: ['☀️', '晴空'], sunset: ['🌇', '夕陽'], night: ['🌙', '星空'] };
+            document.getElementById('theme-icon').textContent = meta[state.themePref][0];
+            document.getElementById('theme-label').textContent = meta[state.themePref][1];
+            const sel = document.getElementById('setting-theme-select');
+            if (sel) sel.value = state.themePref;
+            if (effective === 'night') {
+                stars.classList.remove('hidden');
+                if (!stars.innerHTML) {
+                    stars.innerHTML = Array.from({ length: 18 }).map((_, i) => `<span class="star-dot" style="top:${8 + ((i * 19) % 72)}%;left:${5 + ((i * 29) % 88)}%;width:${(i % 3) + 2}px;height:${(i % 3) + 2}px;animation-delay:${(i * 0.35).toFixed(2)}s;"></span>`).join('');
+                }
+                celestial.className = 'absolute top-6 right-12 sm:right-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-100 opacity-95 shadow-[0_0_40px_rgba(254,243,199,0.75)] transition-all duration-700';
+            } else {
+                stars.classList.add('hidden');
+                celestial.className = 'absolute top-8 right-10 sm:right-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-amber-100 via-amber-200 to-orange-200 opacity-90 shadow-[0_0_50px_rgba(251,191,36,0.45)] transition-all duration-700';
+            }
+        }
+        function setThemePreference(pref) {
+            if (!['auto', 'dawn', 'day', 'sunset', 'night'].includes(pref)) return;
+            state.themePref = pref;
+            try { localStorage.setItem(LS_THEME, pref); } catch (e) {}
+            applyOceanTheme();
+            showToast('海面天色已切換為：' + document.getElementById('theme-label').textContent);
+        }
+        function cycleOceanTheme() {
+            const order = ['auto', 'dawn', 'day', 'sunset', 'night'];
+            setThemePreference(order[(order.indexOf(state.themePref) + 1) % order.length]);
+        }
+
+        // ===== 工具與通知 =====
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t]));
+        }
+        function formatRelativeTime(iso) {
+            const diffMin = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+            if (diffMin < 1) return '剛剛漂來';
+            if (diffMin < 60) return diffMin + ' 分鐘前';
+            if (diffMin < 1440) return Math.floor(diffMin / 60) + ' 小時前';
+            const d = new Date(iso);
+            return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+        }
+        function showToast(msg, type = 'ocean') {
+            const c = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const bg = type === 'rose' ? 'bg-rose-500' : type === 'amber' ? 'bg-amber-500' : 'bg-ocean-600';
+            el.className = `${bg} text-white px-4 py-2.5 rounded-2xl shadow-lg text-sm font-medium fade-in pointer-events-auto`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 2800);
+        }
+        function showConfirm(title, message) {
+            return new Promise(resolve => {
+                const modal = document.getElementById('confirm-modal');
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-message').textContent = message;
+                modal.classList.remove('hidden');
+                const done = ok => {
+                    modal.classList.add('hidden');
+                    document.getElementById('confirm-ok-btn').onclick = null;
+                    document.getElementById('confirm-cancel-btn').onclick = null;
+                    resolve(ok);
+                };
+                document.getElementById('confirm-ok-btn').onclick = () => done(true);
+                document.getElementById('confirm-cancel-btn').onclick = () => done(false);
+            });
+        }
+
+        // ===== 求助資源與選單 =====
+        function openHelpModal(isCrisis) {
+            document.getElementById('help-modal-title').textContent = isCrisis ? '我們看見你很辛苦，先停下來休息一下' : '你不需要一個人扛著';
+            document.getElementById('help-modal-subtitle').textContent = isCrisis
+                ? '系統偵測到你的文字中可能帶有非常沉重的心情，因此先暫停公開送出。請聯絡以下免費 24 小時支持專線：'
+                : '本平台為學生自主學習原型，非專業心理諮商或醫療管道。若此刻感到沉重或需要即時陪伴，請聯絡台灣免費專業支持專線：';
+            document.getElementById('help-modal').classList.remove('hidden');
+        }
+        function closeHelpModal() { document.getElementById('help-modal').classList.add('hidden'); }
+        function openMenuDrawer() { document.getElementById('menu-drawer').classList.remove('hidden'); }
+        function closeMenuDrawer() { document.getElementById('menu-drawer').classList.add('hidden'); }
+        function handleMenuBackdropClick(e) { if (e.target.id === 'menu-drawer') closeMenuDrawer(); }
+        function navigateFromMenu(route) { closeMenuDrawer(); navigateTo(route); }
+
+        // ===== Hash 路由 =====
+        function parseHashRoute() {
+            const raw = (location.hash || '#sea').replace(/^#/, '').trim();
+            return VALID_ROUTES.includes(raw) ? raw : 'sea';
+        }
+        function navigateTo(route) {
+            const target = VALID_ROUTES.includes(route) ? route : 'sea';
+            if (location.hash !== '#' + target) location.hash = '#' + target;
+            applyRoute(target);
+        }
+        function applyRoute(route) {
+            state.route = route;
+            document.querySelectorAll('.route-section').forEach(sec => sec.classList.toggle('hidden', sec.id !== 'route-' + route));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.route === route;
+                btn.className = active
+                    ? 'nav-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition bg-white text-ocean-700 shadow-sm'
+                    : 'nav-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition text-driftwood-600 hover:text-ocean-700';
+            });
+            const menuRoutes = ['dev-journal', 'dev-about', 'settings'];
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                const r = btn.dataset.route;
+                const active = r === route || (r === 'menu' && menuRoutes.includes(route));
+                btn.className = active
+                    ? 'mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl text-[11px] bg-ocean-100/80 text-ocean-700 font-medium'
+                    : 'mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl text-[11px] text-driftwood-500';
+            });
+            if (route === 'sea') renderOcean();
+            if (route === 'mail') renderInboxList();
+            if (route === 'coast') renderMyCoast();
+            if (route === 'dev-journal') renderDeveloperJournal();
+            if (route === 'settings') syncSettingsUI();
+        }
+
+        // ===== 儲存與防護 =====
+        function safeReadJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+        function safeWriteJSON(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+        function loadData() {
+            state.profile = { ...state.profile, ...safeReadJSON(LS_PROFILE, {}) };
+            const bottles = safeReadJSON(LS_BOTTLES, null);
+            state.bottles = Array.isArray(bottles) && bottles.length ? bottles : getDefaultBottles();
+            const threads = safeReadJSON(LS_THREADS, null);
+            state.threads = threads && typeof threads === 'object' ? threads : getDefaultThreads();
+            const fp = safeReadJSON(LS_FOOTPRINT, null);
+            if (Array.isArray(fp)) state.unlockedCities = fp;
+            const st = safeReadJSON(LS_STATS, null);
+            if (st && typeof st === 'object') state.stats = { ...state.stats, ...st };
+            try {
+                const th = localStorage.getItem(LS_THEME); if (th) state.themePref = th;
+                if (localStorage.getItem(LS_SLOWPOST) === 'true') state.slowPostMode = true;
+                const vol = Number(localStorage.getItem(LS_VOLUME));
+                if (!Number.isNaN(vol) && vol >= 0 && vol <= 1) state.audioVolume = vol;
+            } catch (e) {}
+        }
+        function saveBottles() { safeWriteJSON(LS_BOTTLES, state.bottles); }
+        function saveThreads() { safeWriteJSON(LS_THREADS, state.threads); }
+        function saveProfileStorage() { safeWriteJSON(LS_PROFILE, state.profile); }
+        function saveStats() { safeWriteJSON(LS_STATS, state.stats); }
+
+        function syncSettingsUI() {
+            document.getElementById('setting-theme-select').value = state.themePref;
+            const pct = Math.round(state.audioVolume * 100);
+            document.getElementById('setting-volume-slider').value = String(pct);
+            document.getElementById('setting-volume-val').textContent = `${pct}%`;
+            document.getElementById('setting-slowpost-checkbox').checked = state.slowPostMode;
+        }
+        function setSlowPostDefault(checked) {
+            state.slowPostMode = Boolean(checked);
+            try { localStorage.setItem(LS_SLOWPOST, String(state.slowPostMode)); } catch (e) {}
+            const t = document.getElementById('slow-post-toggle');
+            if (t) t.checked = state.slowPostMode;
+            showToast(state.slowPostMode ? '已預設開啟筆友慢遞模式 🕊️' : '已取消預設慢遞模式');
+        }
+        function exportResearchData() {
+            const payload = { exportedAt: new Date().toISOString(), app: 'SeaLog 拾光瓶中信', stats: state.stats, unlockedCities: state.unlockedCities, bottlesCount: state.bottles.length };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `sealog-research-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+            URL.revokeObjectURL(url);
+            showToast('已匯出觀察數據 JSON 📊');
+        }
+        function unlockCity(city) {
+            if (TAIWAN_CITIES.includes(city) && !state.unlockedCities.includes(city)) {
+                state.unlockedCities.push(city);
+                safeWriteJSON(LS_FOOTPRINT, state.unlockedCities);
+                showToast(`🗺️ 已點亮新足跡：${city}（${state.unlockedCities.length}/22）`);
+            }
+        }
+        async function resetDemoData() {
+            const ok = await showConfirm('重設為範例資料', '確定要清除目前的新增紀錄，並還原成初始的 6 封範例信件嗎？');
+            if (!ok) return;
+            [LS_PROFILE, LS_BOTTLES, LS_THREADS, LS_FOOTPRINT, LS_STATS].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+            location.reload();
+        }
+        async function clearAllLocalData() {
+            const ok1 = await showConfirm('清除全部本機資料（1/2）', '這會刪除你的暱稱、瓶中信、筆友對話、足跡與設定。要繼續嗎？');
+            if (!ok1) return;
+            const ok2 = await showConfirm('再次確認清除（2/2）', '最後確認：確定要清空所有 SeaLog 本機資料嗎？');
+            if (!ok2) return;
+            [LS_PROFILE, LS_BOTTLES, LS_THREADS, LS_FOOTPRINT, LS_STATS, LS_THEME, LS_SLOWPOST, LS_VOLUME].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+            location.reload();
+        }
+
+        // ===== 控制項初始化 =====
+        function initControls() {
+            document.getElementById('tag-filter-bar').innerHTML = ['all', ...MOOD_TAGS].map(tag => `
+                <button type="button" onclick="setTagFilter('${tag}')" data-tag="${tag}"
+                    class="tag-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${state.selectedTag === tag ? 'bg-ocean-500 text-white border-ocean-500 shadow-sm' : 'bg-white text-driftwood-700 border-sand-200 hover:bg-sand-100'}">
+                    ${tag === 'all' ? '🌊 全部標籤' : tag}
+                </button>
+            `).join('');
+            document.getElementById('city-filter-select').innerHTML = '<option value="全部縣市">全部縣市</option>' + TAIWAN_CITIES.map(c => `<option value="${c}">${c}</option>`).join('');
+            document.getElementById('bottle-tag').innerHTML = MOOD_TAGS.map(t => `<option value="${t}">${t}</option>`).join('');
+            document.getElementById('profile-city').innerHTML = TAIWAN_CITIES.map(c => `<option value="${c}">${c}</option>`).join('');
+            document.getElementById('profile-emoji-picker').innerHTML = PROFILE_EMOJIS.map(e => `<button type="button" onclick="selectProfileEmoji('${e}')" data-emoji="${e}" class="profile-emoji-btn w-9 h-9 rounded-xl border border-sand-200 bg-white text-lg flex items-center justify-center hover:bg-sand-100 transition">${e}</button>`).join('');
+            document.getElementById('slow-post-toggle').checked = state.slowPostMode;
+            state.promptIndex = new Date().getDate() % DAILY_PROMPTS.length;
+            renderDailyPrompt();
+            renderDeveloperJournal();
+            applyOceanTheme();
+            syncProfileUI();
+            syncSettingsUI();
+        }
+
+        // ===== 漂流海域與信紙 =====
+        function setTagFilter(tag) { state.selectedTag = tag; initControls(); renderOcean(); }
+        function getFilteredOceanBottles() {
+            const city = document.getElementById('city-filter-select').value || '全部縣市';
+            return state.bottles.filter(b => !b.isTimeCapsule && b.privacy !== 'private' && (state.selectedTag === 'all' || b.tag === state.selectedTag) && (city === '全部縣市' || b.city === city));
+        }
+        function renderOcean() {
+            const layer = document.getElementById('ocean-bottles-layer');
+            const filtered = getFilteredOceanBottles();
+            document.getElementById('ocean-bottle-count').textContent = filtered.length;
+            if (!filtered.length) {
+                layer.innerHTML = `<div class="col-span-full py-16 text-center text-white"><p class="text-4xl mb-3">🌊</p><p class="font-serif text-lg font-bold">這片海域目前風平浪靜</p><button type="button" onclick="navigateTo('toss')" class="mt-4 px-5 py-2 rounded-full bg-white text-ocean-700 text-sm font-medium shadow-md">丟出第一封瓶中信</button></div>`;
+                return;
+            }
+            layer.innerHTML = filtered.map((b, idx) => `
+                <button type="button" onclick="openLetterModal('${b.id}')" class="bottle-bob ${b.color === 'glow' ? 'bottle-glow' : ''} group flex flex-col items-center focus:outline-none" style="animation-delay:${(idx % 5) * 0.6}s;">
+                    <div class="bottle-inner flex flex-col items-center">
+                        ${getBottleSVG(b.color)}
+                        <span class="mt-1 px-2.5 py-0.5 rounded-full bg-white/85 text-ocean-700 text-[11px] font-medium shadow-sm">${escapeHTML(b.district ? `${b.city}${b.district}` : b.city)}</span>
+                        <span class="text-[10px] text-white/95 mt-0.5">${escapeHTML(b.tag || '')}</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+        function pickRandomBottle() {
+            const list = getFilteredOceanBottles();
+            if (!list.length) { showToast('這片海域目前沒有瓶子可以撈喔', 'amber'); return; }
+            openLetterModal(list[Math.floor(Math.random() * list.length)].id);
+        }
+
+        function openLetterModal(bottleId) {
+            const b = state.bottles.find(x => x.id === bottleId);
+            if (!b) return;
+            state.activeBottleId = b.id;
+            state.stats.pickedCount += 1; saveStats();
+            if (b.authorId !== state.profile.id && b.city) unlockCity(b.city);
+            const theme = BOTTLE_THEMES[b.color] || BOTTLE_THEMES.blue;
+            document.getElementById('letter-avatar').textContent = b.emoji || '🐚';
+            document.getElementById('letter-author').textContent = b.authorName;
+            document.getElementById('letter-city').textContent = b.district ? `${b.city}・${b.district}` : b.city;
+            document.getElementById('letter-stamp-city').textContent = b.city.replace(/市|縣/, '');
+            document.getElementById('letter-meta').textContent = `${formatRelativeTime(b.createdAt)} · ${b.weather}`;
+            const badge = document.getElementById('letter-color-badge');
+            badge.textContent = theme.name; badge.className = `text-[11px] font-medium px-2.5 py-0.5 rounded-full ${theme.badge}`;
+            document.getElementById('letter-tag-badge').textContent = b.tag || '#今日小確幸';
+            document.getElementById('letter-title').textContent = b.title;
+            document.getElementById('letter-content').textContent = b.content;
+
+            const refBox = document.getElementById('letter-reflection-box');
+            const r = b.reflection;
+            if (r && (r.thought || r.need || r.expect)) {
+                refBox.classList.remove('hidden');
+                const setRef = (id, label, val) => { const el = document.getElementById(id); el.classList.toggle('hidden', !val); if (val) el.textContent = `• ${label}：${val}`; };
+                setRef('letter-ref-thought', '自動想法／事件', r.thought);
+                setRef('letter-ref-need', '身體感受／需求', r.need);
+                setRef('letter-ref-expect', '期待的回信類型', r.expect);
+            } else refBox.classList.add('hidden');
+
+            document.getElementById('letter-likes-count').textContent = b.likes || 0;
+            const isMine = b.authorId === state.profile.id;
+            document.getElementById('btn-reply-penpal').classList.toggle('hidden', isMine);
+            document.getElementById('letter-empathy-guide').classList.toggle('hidden', isMine);
+            document.getElementById('letter-modal').classList.remove('hidden');
+        }
+        function closeLetterModal() { document.getElementById('letter-modal').classList.add('hidden'); state.activeBottleId = null; }
+        function patCurrentBottle() {
+            const b = state.bottles.find(x => x.id === state.activeBottleId);
+            if (!b) return;
+            b.likedByMe = !b.likedByMe;
+            b.likes = Math.max(0, (b.likes || 0) + (b.likedByMe ? 1 : -1));
+            saveBottles(); openLetterModal(b.id);
+            if (b.likedByMe) showToast('已送出暖心拍拍 ❤️', 'rose');
+        }
+        function ensureThreadForBottle(b) {
+            const pid = b.authorId;
+            if (!state.threads[pid]) {
+                state.threads[pid] = { partner: { id: pid, nickname: b.authorName, city: b.district ? `${b.city}・${b.district}` : b.city, emoji: b.emoji || '🐚' }, messages: [{ senderId: 'system', text: `你撿起了「${b.title}」，成為了彼此的筆友 ✉️`, time: new Date().toISOString() }] };
+                state.stats.repliedCount += 1; saveStats();
+            }
+            return pid;
+        }
+        function quickSupportReply(phrase) {
+            const b = state.bottles.find(x => x.id === state.activeBottleId);
+            if (!b) return;
+            const pid = ensureThreadForBottle(b);
+            state.threads[pid].messages.push({ id: 'm-' + Date.now(), senderId: state.profile.id, text: phrase, time: new Date().toISOString() });
+            state.stats.messagesSent += 1; saveThreads(); saveStats();
+            closeLetterModal(); navigateTo('mail'); openChatThread(pid); showToast('已送出暖心支持句 🫶');
+        }
+        function replyAsPenpal() {
+            const b = state.bottles.find(x => x.id === state.activeBottleId);
+            if (!b) return;
+            const pid = ensureThreadForBottle(b); saveThreads();
+            closeLetterModal(); navigateTo('mail'); openChatThread(pid); document.getElementById('chat-input').focus();
+        }
+
+        // ===== 寫信與危機攔截 =====
+        function renderDailyPrompt() { document.getElementById('daily-prompt-text').textContent = DAILY_PROMPTS[state.promptIndex]; }
+        function nextDailyPrompt() { state.promptIndex = (state.promptIndex + 1) % DAILY_PROMPTS.length; renderDailyPrompt(); }
+        function useDailyPrompt() {
+            const p = DAILY_PROMPTS[state.promptIndex];
+            const t = document.getElementById('bottle-content');
+            const title = document.getElementById('bottle-title');
+            if (!title.value.trim()) title.value = p.slice(0, 18);
+            t.value = `【${p}】\n\n` + t.value; t.focus();
+        }
+        function selectBottleColor(colorKey) {
+            state.selectedBottleColor = colorKey;
+            document.querySelectorAll('.bottle-color-opt').forEach(btn => {
+                const active = btn.dataset.color === colorKey;
+                const span = btn.dataset.color === 'kraft' ? 'col-span-2' : '';
+                btn.className = active
+                    ? `bottle-color-opt ${span} p-2.5 rounded-2xl border-2 border-ocean-500 bg-sky-50 flex flex-col items-center gap-1 transition shadow-sm`
+                    : `bottle-color-opt ${span} p-2.5 rounded-2xl border-2 border-sand-200 bg-white/75 flex flex-col items-center gap-1 transition hover:bg-sand-50`;
+            });
+        }
+        function throwBottle(e) {
+            e.preventDefault();
+            const title = document.getElementById('bottle-title').value.trim();
+            const content = document.getElementById('bottle-content').value.trim();
+            const thought = document.getElementById('reflect-thought').value.trim();
+            const need = document.getElementById('reflect-need').value.trim();
+            const expect = document.getElementById('reflect-expect').value;
+            if (CRISIS_KEYWORDS.some(k => `${title} ${content} ${thought} ${need}`.includes(k))) { openHelpModal(true); return; }
+            const privacyVal = document.getElementById('bottle-privacy').value;
+            const isPrivate = privacyVal === 'private';
+            const capsuleDays = (!isPrivate && privacyVal !== 'public') ? Number(privacyVal) : 0;
+            const isTimeCapsule = capsuleDays > 0;
+            state.pendingPreTest = { preStress: Number(document.getElementById('pre-stress').value), preClarity: Number(document.getElementById('pre-clarity').value) };
+            const randomReader = RANDOM_ADJECTIVES[Math.floor(Math.random() * RANDOM_ADJECTIVES.length)] + RANDOM_ANIMALS[Math.floor(Math.random() * RANDOM_ANIMALS.length)];
+            state.bottles.unshift({
+                id: 'b-' + Date.now(), authorId: state.profile.id, authorName: state.profile.nickname,
+                city: state.profile.city, district: '', emoji: state.profile.emoji, color: state.selectedBottleColor,
+                tag: document.getElementById('bottle-tag').value, weather: document.getElementById('bottle-weather').value,
+                privacy: isPrivate ? 'private' : 'public', title, content,
+                reflection: (thought || need || expect) ? { thought, need, expect } : null,
+                likes: 0, likedByMe: false, isTimeCapsule,
+                unlockAt: isTimeCapsule ? new Date(Date.now() + capsuleDays * 86400000).toISOString() : null,
+                driftStatus: (isTimeCapsule || isPrivate) ? '' : `你的瓶子剛漂過臺灣海峽，被一隻「${randomReader}」撿起來讀完了！`,
+                createdAt: new Date().toISOString()
+            });
+            saveBottles(); document.getElementById('write-bottle-form').reset(); selectBottleColor('blue');
+            document.getElementById('post-test-modal').classList.remove('hidden');
+        }
+        function closePostTestModal(save) {
+            document.getElementById('post-test-modal').classList.add('hidden');
+            if (save && state.pendingPreTest) {
+                state.stats.tests.push({ preStress: state.pendingPreTest.preStress, preClarity: state.pendingPreTest.preClarity, postStress: Number(document.getElementById('post-stress').value), postClarity: Number(document.getElementById('post-clarity').value) });
+                saveStats(); showToast('已記錄前後測變化 📊');
+            } else showToast('已封瓶保存你的信件 🌊');
+            state.pendingPreTest = null; navigateTo('sea');
+        }
+
+        // ===== 筆友信箱 =====
+        function renderInboxList() {
+            const el = document.getElementById('penpal-list');
+            const keys = Object.keys(state.threads);
+            if (!keys.length) { el.innerHTML = '<div class="p-6 text-center text-xs text-driftwood-500">還沒有筆友喔。</div>'; return; }
+            el.innerHTML = keys.map(pid => {
+                const t = state.threads[pid]; const last = t.messages[t.messages.length - 1];
+                return `<button type="button" onclick="openChatThread('${pid}')" class="w-full p-2.5 rounded-2xl flex items-center gap-3 text-left transition ${state.activePartnerId === pid ? 'bg-ocean-100/70 border border-ocean-200' : 'hover:bg-sand-100'}"><div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-lg shadow-sm shrink-0">${t.partner.emoji}</div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-2"><span class="text-sm font-medium text-driftwood-700 truncate">${escapeHTML(t.partner.nickname)}</span><span class="text-[10px] text-driftwood-500">${last ? formatRelativeTime(last.time) : ''}</span></div><p class="text-xs text-driftwood-500 truncate mt-0.5">${last ? escapeHTML(last.text) : ''}</p></div></button>`;
+            }).join('');
+        }
+        function openChatThread(pid) {
+            const t = state.threads[pid]; if (!t) return;
+            state.activePartnerId = pid;
+            document.getElementById('inbox-empty').classList.add('hidden');
+            document.getElementById('inbox-chat').classList.remove('hidden');
+            document.getElementById('inbox-sidebar').classList.add('hidden', 'md:flex');
+            document.getElementById('inbox-main').classList.remove('hidden'); document.getElementById('inbox-main').classList.add('flex');
+            document.getElementById('chat-partner-avatar').textContent = t.partner.emoji;
+            document.getElementById('chat-partner-name').textContent = t.partner.nickname;
+            document.getElementById('chat-partner-city').textContent = t.partner.city;
+            document.getElementById('slow-post-toggle').checked = state.slowPostMode;
+            renderChatMessages(pid); renderInboxList();
+        }
+        function closeMobileChat() { document.getElementById('inbox-sidebar').classList.remove('hidden'); document.getElementById('inbox-main').classList.add('hidden', 'md:flex'); }
+        function insertSupportPhrase(text) { const i = document.getElementById('chat-input'); i.value = (i.value ? i.value + ' ' : '') + text; i.focus(); }
+        function renderChatMessages(pid) {
+            const s = document.getElementById('chat-stream'); const t = state.threads[pid]; if (!t) return;
+            s.innerHTML = t.messages.map(m => {
+                if (m.senderId === 'system') return `<div class="text-center text-[11px] text-driftwood-500 bg-sand-100/90 rounded-full px-3 py-1 mx-auto w-fit">${escapeHTML(m.text)}</div>`;
+                const isMe = m.senderId === state.profile.id;
+                return `<div class="flex ${isMe ? 'justify-end' : 'justify-start'}"><div class="max-w-[78%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm ${m.pending ? 'opacity-75 border border-dashed border-white/60' : ''} ${isMe ? 'bg-ocean-500 text-white rounded-br-sm' : 'bg-white text-driftwood-700 border border-sand-200 rounded-bl-sm'}"><p class="break-words">${escapeHTML(m.text)}</p><p class="text-[10px] mt-1 ${isMe ? 'text-white/75 text-right' : 'text-driftwood-500'}">${m.pending ? '🌊 正在隨海浪漂流...' : formatRelativeTime(m.time)}</p></div></div>`;
+            }).join('');
+            s.scrollTop = s.scrollHeight;
+        }
+        function toggleSlowPostMode() { setSlowPostDefault(document.getElementById('slow-post-toggle').checked); }
+        function sendPenpalMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input'); const text = input.value.trim();
+            if (!text || !state.activePartnerId) return;
+            const pid = state.activePartnerId;
+            const msg = { id: 'm-' + Date.now(), senderId: state.profile.id, text, pending: state.slowPostMode, time: new Date().toISOString() };
+            state.threads[pid].messages.push(msg); state.stats.messagesSent += 1;
+            if (state.slowPostMode) state.stats.slowMessagesSent += 1;
+            saveThreads(); saveStats(); input.value = '';
+            renderChatMessages(pid); renderInboxList();
+            if (state.slowPostMode) {
+                showToast('🕊️ 瓶子正在隨海浪漂流中...');
+                setTimeout(() => { msg.pending = false; saveThreads(); if (state.activePartnerId === pid) renderChatMessages(pid); renderInboxList(); showToast('✉️ 慢遞信件已送達！'); }, 3000);
+            }
+        }
+
+        // ===== 我的海岸 =====
+        function syncProfileUI() {
+            const av = document.getElementById('profile-avatar-preview');
+            av.textContent = state.profile.emoji;
+            av.className = `w-20 h-20 rounded-full mx-auto flex items-center justify-center text-4xl shadow-md mb-3 ${AVATAR_TONES[state.profile.tone] || AVATAR_TONES.ocean}`;
+            document.getElementById('profile-nickname').value = state.profile.nickname;
+            document.getElementById('profile-city').value = state.profile.city;
+            document.getElementById('profile-tone').value = state.profile.tone || 'ocean';
+            document.querySelectorAll('.profile-emoji-btn').forEach(btn => {
+                btn.className = btn.dataset.emoji === state.profile.emoji
+                    ? 'profile-emoji-btn w-9 h-9 rounded-xl border-2 border-ocean-500 bg-ocean-100 text-lg flex items-center justify-center transition'
+                    : 'profile-emoji-btn w-9 h-9 rounded-xl border border-sand-200 bg-white text-lg flex items-center justify-center hover:bg-sand-100 transition';
+            });
+        }
+        function selectProfileEmoji(e) { state.profile.emoji = e; syncProfileUI(); }
+        function generateRandomNickname() {
+            const name = RANDOM_ADJECTIVES[Math.floor(Math.random() * RANDOM_ADJECTIVES.length)] + RANDOM_ANIMALS[Math.floor(Math.random() * RANDOM_ANIMALS.length)];
+            document.getElementById('profile-nickname').value = name;
+            showToast(`🎲 為你抽到了新名字：${name}`);
+        }
+        function saveProfile(e) {
+            e.preventDefault();
+            state.profile.nickname = document.getElementById('profile-nickname').value.trim() || '拾光旅人';
+            state.profile.city = document.getElementById('profile-city').value;
+            state.profile.tone = document.getElementById('profile-tone').value;
+            saveProfileStorage(); syncProfileUI(); showToast('筆友檔案已更新 🐚');
+        }
+        function renderMyCoast() {
+            const s = state.stats;
+            const replyRate = s.pickedCount > 0 ? Math.min(100, Math.round((s.repliedCount / s.pickedCount) * 100)) : 0;
+            const slowRate = s.messagesSent > 0 ? Math.round((s.slowMessagesSent / s.messagesSent) * 100) : 0;
+            document.getElementById('research-stats-grid').innerHTML = [
+                ['撿起瓶子數', `${s.pickedCount}`, '累計閱讀'],
+                ['回信配對率', `${replyRate}%`, `${s.repliedCount} 位筆友`],
+                ['對話傳訊數', `${s.messagesSent}`, '累計輪數'],
+                ['慢遞使用率', `${slowRate}%`, `${s.slowMessagesSent} 則慢遞`]
+            ].map(([l, v, sub]) => `<div class="bg-sand-50 rounded-2xl p-3 border border-sand-200 text-center"><p class="text-[11px] text-driftwood-500">${l}</p><p class="font-serif text-xl font-bold text-ocean-700 my-0.5">${v}</p><p class="text-[10px] text-driftwood-500">${sub}</p></div>`).join('');
+            const n = s.tests.length;
+            document.getElementById('stat-delta-badge').textContent = `前後測樣本：${n} 筆`;
+            if (n > 0) {
+                const sd = s.tests.reduce((a, x) => a + (x.postStress - x.preStress), 0) / n;
+                const cd = s.tests.reduce((a, x) => a + (x.postClarity - x.preClarity), 0) / n;
+                document.getElementById('stat-stress-delta').textContent = `${sd > 0 ? '+' : ''}${sd.toFixed(1)} 分`;
+                document.getElementById('stat-clarity-delta').textContent = `${cd > 0 ? '+' : ''}${cd.toFixed(1)} 分`;
+                document.getElementById('stat-stress-bar').style.width = `${Math.max(10, Math.min(100, 50 + sd * 12))}%`;
+                document.getElementById('stat-clarity-bar').style.width = `${Math.max(10, Math.min(100, 50 + cd * 12))}%`;
+            }
+            document.getElementById('footprint-progress').textContent = `已點亮 ${state.unlockedCities.length} / ${TAIWAN_CITIES.length} 縣市`;
+            document.getElementById('city-footprint-grid').innerHTML = TAIWAN_CITIES.map(c => `<div class="px-2 py-2 rounded-2xl text-center text-xs font-medium border ${state.unlockedCities.includes(c) ? 'bg-ocean-100 border-ocean-300 text-ocean-700' : 'bg-sand-50 border-sand-200/80 text-driftwood-500/60'}">${state.unlockedCities.includes(c) ? '✨ ' : ''}${c.replace(/市|縣/, '')}</div>`).join('');
+            const mine = state.bottles.filter(b => b.authorId === state.profile.id);
+            const capsules = mine.filter(b => b.isTimeCapsule);
+            const regular = mine.filter(b => !b.isTimeCapsule);
+            const capSec = document.getElementById('time-capsule-section');
+            if (capsules.length) {
+                capSec.classList.remove('hidden');
+                document.getElementById('my-capsules-list').innerHTML = capsules.map(b => `<div class="bg-amber-50 rounded-3xl p-4 border border-amber-200"><span class="text-[11px] font-bold text-amber-800">⏳ 剩餘 ${Math.max(0, Math.ceil((new Date(b.unlockAt) - Date.now()) / 86400000))} 天開啟</span><h4 class="font-serif font-bold text-driftwood-700 mt-1">${escapeHTML(b.title)}</h4><button type="button" onclick="deleteMyBottle('${b.id}')" class="mt-3 text-xs text-rose-500 hover:underline">刪除</button></div>`).join('');
+            } else capSec.classList.add('hidden');
+            const container = document.getElementById('my-bottles-list');
+            container.innerHTML = regular.length ? regular.map(b => {
+                const t = BOTTLE_THEMES[b.color] || BOTTLE_THEMES.blue;
+                return `<div class="bg-white rounded-3xl p-4 border border-sand-200 shadow-sm"><span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${t.badge}">${t.name}</span><h4 onclick="openLetterModal('${b.id}')" class="font-serif font-bold text-driftwood-700 hover:text-ocean-600 cursor-pointer mt-2">${escapeHTML(b.title)}</h4><p class="text-xs text-driftwood-500 mt-1 line-clamp-2">${escapeHTML(b.content)}</p>${b.driftStatus ? `<p class="mt-2 text-[11px] text-ocean-700 bg-ocean-100/60 rounded-xl px-2.5 py-1.5">🧭 ${escapeHTML(b.driftStatus)}</p>` : ''}<div class="flex justify-between items-center pt-3 mt-3 border-t border-sand-100 text-xs text-driftwood-500"><span>${formatRelativeTime(b.createdAt)} · ❤️ ${b.likes || 0}</span><button type="button" onclick="deleteMyBottle('${b.id}')" class="text-rose-500 hover:underline">刪除</button></div></div>`;
+            }).join('') : '<div class="col-span-full bg-white/80 rounded-3xl p-8 text-center border border-sand-200 text-xs text-driftwood-500">你的海岸還沒有丟出的瓶子。</div>';
+        }
+        async function deleteMyBottle(id) {
+            if (!(await showConfirm('刪除瓶中信', '確定要將這封瓶中信收回並刪除嗎？'))) return;
+            state.bottles = state.bottles.filter(b => b.id !== id); saveBottles(); renderMyCoast(); showToast('已刪除這封瓶中信', 'amber');
+        }
+
+        // ===== 開發者日記 =====
+        function renderDeveloperJournal() {
+            document.getElementById('developer-journal-list').innerHTML = DEVELOPER_JOURNAL_CHAPTERS.map(item => `
+                <article class="bg-white/90 rounded-3xl p-5 sm:p-6 border border-sand-200 shadow-sm space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">${escapeHTML(item.chapter)}</span><h3 class="font-serif font-bold text-driftwood-700 text-base sm:text-lg">${escapeHTML(item.title)}</h3></div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-ocean-100/80 text-ocean-700 text-[11px] font-medium">${escapeHTML(item.tag)}</span>
+                    </div>
+                    <p class="font-serif text-sm text-driftwood-700/90 leading-[1.85]">${escapeHTML(item.content)}</p>
+                </article>
+            `).join('');
+        }
+        function copyDeveloperJournal() {
+            const text = '拾光瓶中信 (SeaLog) — 開發者日記\n\n' + DEVELOPER_JOURNAL_CHAPTERS.map(i => `【${i.chapter}｜${i.title}】\n${i.content}`).join('\n\n');
+            const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('已複製整篇開發者日記 📋'); } catch (e) { showToast('複製失敗', 'amber'); }
+            document.body.removeChild(ta);
+        }
+
+        // ===== 啟動與全域錯誤保護 =====
+        window.addEventListener('error', ev => {
+            const b = document.getElementById('runtime-error-banner');
+            if (b) { document.getElementById('runtime-error-text').textContent = '發生錯誤：' + (ev.message || '未知錯誤'); b.classList.remove('hidden'); }
+        });
+        window.addEventListener('hashchange', () => applyRoute(parseHashRoute()));
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadData();
+                initControls();
+                const initial = parseHashRoute();
+                if (!location.hash) location.hash = '#' + initial;
+                applyRoute(initial);
+            } catch (err) {
+                const b = document.getElementById('runtime-error-banner');
+                if (b) { document.getElementById('runtime-error-text').textContent = '初始化失敗，可點擊右側重設範例。'; b.classList.remove('hidden'); }
+            }
+        });
+    </script>
+</body>
+</html>
